@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+node scripts/generate-news.mjs --staged
+git add scripts/news-snapshot.json scripts/news-history.json

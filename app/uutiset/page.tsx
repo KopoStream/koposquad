@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import { members } from "../data/members";
 import { toolGuides } from "../tools/guides";
@@ -426,7 +426,7 @@ const toolNews: News[] = Object.values(toolGuides).map((tool) => ({
   title: `${tool.name} – käyttöopas`,
   description: tool.description,
   image: tool.logoImage || logo,
- href: "/tools",
+href: `/tools?guide=${tool.id}`,
   button: "Tutustu työkaluun",
   portrait: true,
 }));
@@ -434,7 +434,6 @@ const toolNews: News[] = Object.values(toolGuides).map((tool) => ({
 const datedNews = [
     ...clipNews,
     ...siteNews,
-    ...toolNews,
   ].sort(
     (a, b) =>
       new Date(b.date || 0).getTime() -
@@ -443,7 +442,7 @@ const datedNews = [
 
   const news = Array.from(
     new Map(
-      [...liveNews, ...datedNews, ...memberNews].map(
+      [...liveNews, ...datedNews].map(
         (item) => [item.id, item]
       )
     ).values()
@@ -458,7 +457,7 @@ const datedNews = [
 
   const featured =
     activeCategory === "Kaikki"
-      ? liveNews[0] || datedNews[0] || memberNews[0]
+      ? liveNews[0] || datedNews[0]
       : undefined;
 
   const remainingNews = filteredNews.filter(
