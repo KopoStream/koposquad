@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { members } from "./data/members";
 import MobileHeader from "../components/mobile/MobileHeader";
 import MobileHero from "../components/mobile/MobileHero";
+import ConsentIframe from "../components/ConsentIframe";
 
 type Stream = {
   user_name: string;
@@ -1244,7 +1245,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
 
         <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="aspect-video min-h-[350px] bg-black sm:min-h-[450px]">
-            <iframe
+            <ConsentIframe
               src={`https://player.twitch.tv/?channel=koposquadtv&parent=${window.location.hostname}&autoplay=true&muted=true`}
               title="KOPOSQUADTV Twitch-lähetys"
               className="h-full w-full"

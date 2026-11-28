@@ -378,16 +378,22 @@ if (stagedMode) {
   )
     .split(/\r?\n/)
     .filter((file) =>
-      file.startsWith("app/") &&
-      file.endsWith("/page.tsx") &&
+(
+  (file.startsWith("app/") &&
+    (file.endsWith("/page.tsx") ||
+      file.endsWith("/layout.tsx"))) ||
+  (file.startsWith("components/") &&
+    file.endsWith(".tsx"))
+) &&
       file !== "app/uutiset/page.tsx" &&
       file !== "app/palvelut/page.tsx"
     );
 
   for (const file of updatedPages) {
-    const href = file
-      .replace(/^app/, "")
-      .replace(/\/page\.tsx$/, "") || "/";
+const href =
+  file.startsWith("components/") || file.endsWith("/layout.tsx")
+    ? "/"
+    : file.replace(/^app/, "").replace(/\/page\.tsx$/, "") || "/";
 
     if (href.includes("[")) continue;
 

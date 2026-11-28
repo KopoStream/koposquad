@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "site-1e48b1cf-cdb7-47a4-a47d-8a430fa9a4a5",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "KOPOSQUADin sivustoa päivitetty",
+    "description": "Tutustu sivuston uusimpiin muutoksiin.",
+    "image": "/images/ks-logo.png.png",
+    "href": "/",
+    "button": "Tutustu päivitykseen",
+    "date": "2026-11-28T17:47:14.440Z",
+    "portrait": true
+  },
+  {
+    "id": "site-d499db61-68f5-4bae-950f-36bac5dcc80d",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "KOPOSQUADin sivustoa päivitetty",
+    "description": "Tutustu sivuston uusimpiin muutoksiin.",
+    "image": "/images/ks-logo.png.png",
+    "href": "/",
+    "button": "Tutustu päivitykseen",
+    "date": "2026-11-28T17:47:14.440Z",
+    "portrait": true
+  },
+  {
+    "id": "site-f9469ad8-a8ad-431d-b138-e6fa8ab162de",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "KOPOSQUADin sivustoa päivitetty",
+    "description": "Tutustu sivuston uusimpiin muutoksiin.",
+    "image": "/images/ks-logo.png.png",
+    "href": "/",
+    "button": "Tutustu päivitykseen",
+    "date": "2026-11-28T17:47:14.440Z",
+    "portrait": true
+  },
+  {
+    "id": "site-df223edb-20d3-4863-ac0c-0003769b3464",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "KOPOSQUADin sivustoa päivitetty",
+    "description": "Tutustu sivuston uusimpiin muutoksiin.",
+    "image": "/images/ks-logo.png.png",
+    "href": "/",
+    "button": "Tutustu päivitykseen",
+    "date": "2026-11-28T17:47:14.439Z",
+    "portrait": true
+  }
+]
