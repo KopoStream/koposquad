@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import ToolGuideModal from "../../components/ToolGuideModal";
 import { toolGuides } from "./guides";
@@ -360,6 +360,14 @@ function priceClasses(price: Tool["price"]) {
 export default function ToolsPage() {
   const [openCategories, setOpenCategories] = useState<string[]>([]);
   const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
+
+useEffect(() => {
+  const guide = new URLSearchParams(window.location.search).get("guide");
+
+  if (guide && toolGuides[guide]) {
+    setSelectedGuide(guide);
+  }
+}, []);
 
   function toggleCategory(categoryTitle: string) {
     setOpenCategories((current) =>

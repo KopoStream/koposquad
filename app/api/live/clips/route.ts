@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { members } from "../../../data/members";
 
 type TwitchUser = {
@@ -31,21 +31,24 @@ async function getAccessToken() {
     throw new Error("Twitch API -tunnukset puuttuvat.");
   }
 
-  const response = await fetch("https://id.twitch.tv/oauth2/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({
-      client_id: clientId,
-      client_secret: clientSecret,
-      grant_type: "client_credentials",
-    }),
-    cache: "no-store",
-  });
+  const response = await fetch(
+    "https://id.twitch.tv/oauth2/token",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        grant_type: "client_credentials",
+      }),
+      cache: "no-store",
+    }
+  );
 
   if (!response.ok) {
-    throw new Error("Twitch access tokenin hakeminen epäonnistui.");
+    throw new Error("Twitch-tokenin hakeminen epäonnistui.");
   }
 
   const data = await response.json();
@@ -53,7 +56,7 @@ async function getAccessToken() {
   return data.access_token as string;
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const clientId = process.env.TWITCH_CLIENT_ID;
 
@@ -61,92 +64,159 @@ export async function GET() {
       throw new Error("TWITCH_CLIENT_ID puuttuu.");
     }
 
-    const channels = members
-      .map((member) => member.twitch)
-      .filter((channel) => channel.trim() !== "");
+    const newsMode =
+      request.nextUrl.searchParams.get("mode") === "news";
+
+    const channels = [
+      ...new Set(
+        members
+          .map((member) => member.twitch?.trim().toLowerCase())
+          .filter(Boolean)
+      ),
+    ];
+
+    if (newsMode && !channels.includes("koposquadtv")) {
+      channels.push("koposquadtv");
+    }
+
+    if (channels.length === 0) {
+      return NextResponse.json({ data: [] });
+    }
 
     const token = await getAccessToken();
 
-    const usersQuery = channels
-      .map((channel) => `login=${encodeURIComponent(channel)}`)
-      .join("&");
+    const headers = {
+      "Client-ID": clientId,
+      Authorization: `Bearer ${token}`,
+    };
 
-    const usersResponse = await fetch(
-      `https://api.twitch.tv/helix/users?${usersQuery}`,
-      {
-        headers: {
-          "Client-ID": clientId,
-          Authorization: `Bearer ${token}`,
-        },
-        cache: "no-store",
-      }
-    );
+    const users: TwitchUser[] = [];
 
-    if (!usersResponse.ok) {
-      throw new Error("Twitch-käyttäjien hakeminen epäonnistui.");
-    }
+    for (let i = 0; i < channels.length; i += 100) {
+      const usersQuery = channels
+        .slice(i, i + 100)
+        .map((channel) => `login=${encodeURIComponent(channel)}`)
+        .join("&");
 
-    const usersData = await usersResponse.json();
-    const users = (usersData.data ?? []) as TwitchUser[];
-
-    const clips: ClipWithChannel[] = [];
-
-    for (const user of users) {
-      const clipsResponse = await fetch(
-        `https://api.twitch.tv/helix/clips?broadcaster_id=${user.id}&first=3`,
+      const usersResponse = await fetch(
+        `https://api.twitch.tv/helix/users?${usersQuery}`,
         {
-          headers: {
-            "Client-ID": clientId,
-            Authorization: `Bearer ${token}`,
-          },
+          headers,
           cache: "no-store",
         }
       );
 
-      if (!clipsResponse.ok) {
-        console.error(
-          `Klippien hakeminen epäonnistui kanavalta ${user.login}.`
-        );
-        continue;
+      if (!usersResponse.ok) {
+        throw new Error("Twitch-käyttäjien hakeminen epäonnistui.");
       }
 
-      const clipsData = await clipsResponse.json();
-      const userClips = (clipsData.data ?? []) as TwitchClip[];
+      const usersData = await usersResponse.json();
 
-      for (const clip of userClips) {
-        clips.push({
-          id: clip.id,
-          title: clip.title,
-          url: clip.url,
-          embed_url: clip.embed_url,
-          thumbnail_url: clip.thumbnail_url,
-          view_count: clip.view_count,
-          created_at: clip.created_at,
-          broadcaster_name: clip.broadcaster_name,
-          broadcaster_login: user.login,
-          creator_name: clip.creator_name,
-        });
-      }
+      users.push(...(usersData.data ?? []));
     }
 
-    const order = channels;
+    const now = new Date();
 
-    clips.sort((a, b) => {
-      const orderA = order.indexOf(a.broadcaster_login);
-      const orderB = order.indexOf(b.broadcaster_login);
+    const sevenDaysAgo = new Date(
+      now.getTime() - 7 * 24 * 60 * 60 * 1000
+    );
 
-      if (orderA !== orderB) {
-        return orderA - orderB;
-      }
+    const failedChannels: string[] = [];
 
-      return (
-        new Date(b.created_at).getTime() -
-        new Date(a.created_at).getTime()
+    const results = await Promise.all(
+      users.map(async (user) => {
+        const userClips: ClipWithChannel[] = [];
+        let cursor: string | undefined;
+
+        do {
+          const params = new URLSearchParams({
+            broadcaster_id: user.id,
+            first: newsMode ? "100" : "3",
+          });
+
+          if (newsMode) {
+            params.set("started_at", sevenDaysAgo.toISOString());
+            params.set("ended_at", now.toISOString());
+          }
+
+          if (cursor) {
+            params.set("after", cursor);
+          }
+
+          const clipsResponse = await fetch(
+            `https://api.twitch.tv/helix/clips?${params.toString()}`,
+            {
+              headers,
+              cache: "no-store",
+            }
+          );
+
+          if (!clipsResponse.ok) {
+            console.error(
+              `Klippien hakeminen epäonnistui: ${user.login}`
+            );
+
+            failedChannels.push(user.login);
+            break;
+          }
+
+          const clipsData = await clipsResponse.json();
+
+          const clips = (clipsData.data ?? []) as TwitchClip[];
+
+          userClips.push(
+            ...clips.map((clip) => ({
+              ...clip,
+              broadcaster_login: user.login,
+            }))
+          );
+
+          cursor = newsMode
+            ? clipsData.pagination?.cursor
+            : undefined;
+
+        } while (cursor);
+
+        return userClips;
+      })
+    );
+
+    const clips = [
+      ...new Map(
+        results.flat().map((clip) => [clip.id, clip])
+      ).values(),
+    ];
+
+    if (newsMode) {
+      // UUTISET: uusimmat klipit ensimmäiseksi
+      clips.sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() -
+          new Date(a.created_at).getTime()
       );
-    });
+    } else {
+      // KLIPIT-SIVU: säilytetään nykyinen järjestys
+      clips.sort((a, b) => {
+        const orderA = channels.indexOf(a.broadcaster_login);
+        const orderB = channels.indexOf(b.broadcaster_login);
+
+        if (orderA !== orderB) {
+          return orderA - orderB;
+        }
+
+        return (
+          new Date(b.created_at).getTime() -
+          new Date(a.created_at).getTime()
+        );
+      });
+    }
 
     return NextResponse.json({
       data: clips,
+      mode: newsMode ? "news" : "default",
+      updatedAt: now.toISOString(),
+      partial: failedChannels.length > 0,
+      failedChannels,
     });
   } catch (error) {
     console.error("Clips API error:", error);
