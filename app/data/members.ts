@@ -344,4 +344,15 @@ export const members: Member[] = [
   games: "Yksin- ja moninpelit",
   content: "DJ-lähetykset, psytrance, techno, house, trance ja oma musiikkituotanto",
 },
+{
+  name: "T0mska05",
+  role: "Moderaattori",
+  twitch: "t0mska05",
+  discord: "t0mska20",
+  image: "",
+  bio: "Olen Tomas Krankkala, vuonna 2005 syntynyt pelaaja Oulaisista. Vapaa-ajallani pelaan videopelejä, katson YouTubea ja animea. Yksi suosikkisisällöntuottajistani on Markiplier.\n\nOlen opiskellut Muhoksella sijaitsevassa ammattiopisto Luovissa. Pelaan erityisesti Minecraftia, ja minulla on kokemusta useiden Minecraft-palvelimien ylläpitotehtävistä. Olen toiminut myös aikaisemmin KOPOSQUADin moderaattorina ja palaan nyt takaisin yhteisön moderaattoritiimiin.",
+  country: "Suomi",
+  games: "Minecraft ja muut videopelit",
+  content: "Moderointi ja yhteisön ylläpito",
+},
 ];
