@@ -1,0 +1,2 @@
+#!/bin/sh
+node scripts/generate-site-news.mjs HEAD

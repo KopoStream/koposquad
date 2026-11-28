@@ -389,7 +389,7 @@ if (stagedMode) {
       file !== "app/palvelut/page.tsx"
     );
 
-  for (const file of updatedPages) {
+  for (const file of []) {
 const href =
   file.startsWith("components/") || file.endsWith("/layout.tsx")
     ? "/"
