@@ -1,5 +1,17 @@
 [
   {
+    "id": "site-e277943994fbb202a42557811037243565b5a165",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "Reactor update - member profiles, activity timeline and recruitment cards",
+    "description": "Sivuston uusi päivitys: Reactor update - member profiles, activity timeline and recruitment cards.",
+    "image": "/images/publicog-image.png",
+    "href": "",
+    "button": "",
+    "date": "2026-11-29T09:11:22+02:00",
+    "portrait": false
+  },
+  {
     "id": "site-bbdd0d4c389ebab400ffc5b65e97c53fd818f9e7",
     "category": "Sivustopäivitykset",
     "label": "Sivustopäivitys",
