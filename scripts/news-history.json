@@ -1,5 +1,17 @@
 [
   {
+    "id": "site-cb772037011b1b15f3c660fcfd2f296a2efd82d6",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "Reactor 2.0 - Services and About page redesign",
+    "description": "Sivuston uusi päivitys: Reactor 2.0 - Services and About page redesign.",
+    "image": "/images/publicog-image.png",
+    "href": "",
+    "button": "",
+    "date": "2026-11-29T13:58:19+02:00",
+    "portrait": false
+  },
+  {
     "id": "site-2a75165dc9437d2929f7cc61feec5352999a1019",
     "category": "Sivustopäivitykset",
     "label": "Sivustopäivitys",
