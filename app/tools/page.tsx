@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import ToolGuideModal from "../../components/ToolGuideModal";
 import { toolGuides } from "./guides";
+import "./reactor-tools.css";
 
 
 type Tool = {
@@ -360,6 +361,7 @@ function priceClasses(price: Tool["price"]) {
 export default function ToolsPage() {
   const [openCategories, setOpenCategories] = useState<string[]>([]);
   const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
+const [toolSearch, setToolSearch] = useState("");
 
 useEffect(() => {
   const guide = new URLSearchParams(window.location.search).get("guide");
@@ -378,7 +380,7 @@ useEffect(() => {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
+    <main className="ks-tools-page relative min-h-screen overflow-hidden bg-black text-white">
 <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
   {/* VASEMMAN REUNAN VALOT */}
   <div className="absolute -left-64 top-[8%] h-[700px] w-[700px] rounded-full bg-purple-700/25 blur-[190px]" />
@@ -433,61 +435,67 @@ useEffect(() => {
   <Header activePage="tyokalut" />
 
 
-        <section className="relative border-b border-purple-500/20">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(126,34,206,0.34),transparent_38%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(0,0,0,0.15),rgba(88,28,135,0.18),rgba(0,0,0,0.74))]" />
-          <div className="absolute -right-32 top-12 h-[440px] w-[440px] rounded-full bg-purple-700/35 blur-[150px]" />
-          <div className="absolute -left-20 bottom-0 h-[280px] w-[280px] rounded-full bg-fuchsia-600/15 blur-[120px]" />
+<section className="ks-tools-intro">
+  <div className="ks-tools-intro-inner">
 
-          <div className="relative mx-auto grid min-h-[540px] max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative z-10">
-              <p className="mb-5 text-sm font-black uppercase tracking-[0.32em] text-purple-400 sm:text-base">
-                KOPOSQUAD CREATOR HUB
-              </p>
+    <div className="ks-tools-brand">
+      <img
+        src="/images/ks-logo.png.png"
+        alt="KOPOSQUAD"
+      />
+      <span>KOPOSQUAD / REACTOR 2.0</span>
+    </div>
 
-              <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-                Kaikki työkalut
-                <span className="mt-2 block bg-gradient-to-r from-purple-300 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent">
-                  striimaukseen
-                </span>
-              </h1>
+    <h1 className="ks-tools-heading">
+      KOPOSQUAD <span>TYÖKALUKESKUS</span>
+    </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg">
-                Täältä löydät parhaat työkalut striimaamiseen,
-                sisällöntuotantoon ja kanavasi kehittämiseen. Kaikki tärkeimmät
-                palvelut yhdessä paikassa.
-              </p>
+    <p className="ks-tools-subtitle">
+      Löydä parhaat työkalut striimaamiseen,
+      sisällöntuotantoon ja kanavasi kehittämiseen.
+    </p>
 
-              <a
-                href="#tyokalut"
-                className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-purple-400/60 bg-purple-600/15 px-7 py-4 font-black shadow-[0_0_35px_rgba(168,85,247,0.18)] transition hover:-translate-y-1 hover:bg-purple-600/30 hover:shadow-[0_0_45px_rgba(168,85,247,0.3)]"
-              >
-                <span className="text-xl text-purple-400">ϟ</span>
-                Katso kaikki työkalut
-              </a>
-            </div>
+    <div className="ks-tools-search">
+      <span>⌕</span>
 
-<div className="relative flex min-h-[390px] items-center justify-center overflow-visible">
-  {/* PEHMEÄT TAUSTAVALOT */}
-  <div className="pointer-events-none absolute h-[430px] w-[430px] rounded-full bg-purple-600/20 blur-[155px]" />
-  <div className="pointer-events-none absolute -right-10 top-8 h-[280px] w-[280px] rounded-full bg-fuchsia-500/14 blur-[145px]" />
-  <div className="pointer-events-none absolute -left-10 bottom-8 h-[260px] w-[260px] rounded-full bg-violet-500/14 blur-[140px]" />
+      <input
+        type="search"
+        placeholder="Etsi työkalua, esimerkiksi OBS Studio..."
+        aria-label="Etsi työkalua"
+        value={toolSearch}
+        onChange={(e) => setToolSearch(e.target.value)}
+      />
 
-  {/* VALO LOGON ALLA – SELVÄSTI LOGON ALAPUOLELLA */}
-  <div className="pointer-events-none absolute bottom-0 h-10 w-[68%] rounded-full bg-purple-400/20 blur-[30px]" />
-  <div className="pointer-events-none absolute inset-x-14 bottom-2 h-px bg-gradient-to-r from-transparent via-purple-300/55 to-transparent shadow-[0_0_22px_rgba(192,132,252,0.55)]" />
+      <span className="ks-tools-search-label">
+        TYÖKALUHAKU
+      </span>
+    </div>
 
-  {/* KS-LOGO LIIKKUU HITAASTI LÄHEMMÄS JA KAUKEMMAS */}
-  <div className="relative z-10 animate-[ksDepth_14s_ease-in-out_infinite] will-change-transform">
-    <img
-      src="/images/ks-logo.png.png"
-      alt="KOPOSQUAD KS logo"
-      className="w-full max-w-[540px] object-contain drop-shadow-[0_0_18px_rgba(255,255,255,0.12)] drop-shadow-[0_0_36px_rgba(168,85,247,0.45)] transition duration-500 hover:scale-[1.02]"
-    />
+    <div className="ks-tools-navigation">
+      {categories.map((category, index) => (
+        <a
+          key={category.title}
+          href={`#tool-category-${index}`}
+          className={`ks-tools-nav-card ks-category-${index}`}
+          onClick={() => setToolSearch("")}
+        >
+          <span className="ks-tools-nav-icon">
+            {category.icon}
+          </span>
+
+          <strong>{category.title}</strong>
+
+          <small>
+            {category.tools.length} työkalua
+          </small>
+
+          <span className="ks-tools-nav-arrow">→</span>
+        </a>
+      ))}
+    </div>
+
   </div>
-</div>
-          </div>
-        </section>
+</section>
 
         <section id="tyokalut" className="relative mx-auto max-w-7xl px-6 py-20">
           <div className="absolute left-1/2 top-0 h-[500px] w-[1000px] -translate-x-1/2 rounded-full bg-purple-900/10 blur-[180px]" />
@@ -497,14 +505,22 @@ useEffect(() => {
               const visibleLimit =
                 category.title === "STRIIMAUSOHJELMAT" ? 3 : 4;
               const isOpen = openCategories.includes(category.title);
-              const visibleTools = isOpen
-                ? category.tools
-                : category.tools.slice(0, visibleLimit);
+const filteredTools = category.tools.filter((tool) =>
+  `${tool.name} ${tool.description} ${category.title}`
+    .toLowerCase()
+    .includes(toolSearch.trim().toLowerCase())
+);
 
+const visibleTools = isOpen || toolSearch.trim()
+  ? filteredTools
+  : filteredTools.slice(0, visibleLimit);
+
+if (visibleTools.length === 0) return null;
               return (
                 <section
                   key={category.title}
-className="relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-purple-950/30 via-zinc-950/80 to-black/50 p-5 shadow-[0_0_45px_rgba(126,34,206,0.12),0_20px_60px_rgba(0,0,0,0.4)] transition duration-500 hover:border-purple-400/40 hover:shadow-[0_0_60px_rgba(126,34,206,0.2),0_25px_70px_rgba(0,0,0,0.5)] sm:p-7"
+                  id={`tool-category-${categoryIndex}`}
+className={`ks-tool-category ks-category-${categoryIndex} relative p-5 sm:p-7`}
                 >
                   <div
                     className={`pointer-events-none absolute -top-28 h-72 w-72 rounded-full blur-[110px] ${
@@ -566,7 +582,7 @@ className="relative overflow-hidden rounded-3xl border border-purple-500/25 bg-g
                     {visibleTools.map((tool) => (
                       <article
                         key={`${category.title}-${tool.name}`}
-className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2xl border border-purple-500/25 bg-gradient-to-br from-zinc-900/95 via-purple-950/20 to-zinc-950/95 p-5 shadow-[0_0_25px_rgba(126,34,206,0.08),0_12px_35px_rgba(0,0,0,0.45)] transition duration-300 hover:-translate-y-2 hover:border-purple-400/70 hover:bg-gradient-to-br hover:from-purple-950/35 hover:via-zinc-950 hover:to-fuchsia-950/20 hover:shadow-[0_0_45px_rgba(126,34,206,0.3)]"                      >
+className="ks-tool-card group relative flex min-h-[270px] flex-col overflow-hidden p-5"               >
                         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-40 transition duration-300 group-hover:opacity-100" />
                         <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-purple-600/10 blur-[50px] transition duration-300 group-hover:bg-purple-500/20" />
 
@@ -584,7 +600,7 @@ className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2x
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <h3 className="break-words pr-1 text-lg font-black leading-tight">
+                            <h3 className="ks-tool-name pr-1 text-lg font-black leading-tight">
                               {tool.name}
                             </h3>
 
@@ -636,7 +652,7 @@ className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2x
             })}
           </div>
 
-          <section className="relative mt-20 overflow-hidden rounded-3xl border border-purple-500/50 bg-gradient-to-r from-purple-950/50 via-zinc-950 to-fuchsia-950/30 p-8 shadow-[0_0_55px_rgba(126,34,206,0.2)] sm:p-10">
+          <section className="ks-tools-suggestion relative mt-20 overflow-hidden p-8 sm:p-10">
             <div className="absolute -left-14 top-1/2 h-44 w-44 -translate-y-1/2 rounded-full bg-purple-600/30 blur-[70px]" />
             <div className="absolute -right-10 top-0 h-40 w-40 rounded-full bg-fuchsia-600/15 blur-[70px]" />
 

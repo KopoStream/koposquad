@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Header from "../../components/Header";
+import "./creative.css";
 
 const services = [
 {
@@ -1806,7 +1807,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
   simpleOrderType,
 ]);
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#030104] text-white">
+    <main className="reactor-creative relative min-h-screen overflow-hidden bg-[#030104] text-white">
       {/* KIINTEÄ TAUSTA */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-72 top-[5%] h-[780px] w-[780px] rounded-full bg-purple-700/20 blur-[220px]" />
@@ -1822,58 +1823,111 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
       <div className="relative z-10">
         <Header activePage="palvelut" />
 
-        {/* HERO */}
-        <section className="relative overflow-hidden border-b border-purple-500/20 px-6 py-28 md:py-32">
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[980px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/22 blur-[190px]" />
-          <div className="pointer-events-none absolute left-1/2 top-[58%] h-20 w-[700px] -translate-x-1/2 rounded-full bg-fuchsia-500/12 blur-[65px]" />
+{/* HERO */}
+<section className="reactor-creative-hero creative-studio">
+  <div className="creative-studio-grid">
 
-          <img
-            src="/images/ks-logo.png.png"
-            alt=""
-            className="pointer-events-none absolute -right-16 top-10 hidden w-[430px] rotate-[-12deg] object-contain opacity-[0.045] lg:block"
-          />
+    <div className="creative-studio-content">
 
-          <img
-            src="/images/ks-logo.png.png"
-            alt=""
-            className="pointer-events-none absolute -left-24 bottom-[-80px] hidden w-[360px] rotate-[12deg] object-contain opacity-[0.03] lg:block"
-          />
+      <div className="creative-studio-label">
+        <span />
+        KOPOSQUAD / CREATIVE STUDIO
+      </div>
 
-          <div className="relative mx-auto max-w-7xl text-center">
-            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-purple-400/30 bg-purple-500/10 px-5 py-2 shadow-[0_0_30px_rgba(168,85,247,0.12)] backdrop-blur-xl">
-              <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_14px_rgba(192,132,252,0.9)]" />
-              <span className="text-xs font-black uppercase tracking-[0.32em] text-purple-300">
-                KOPOSQUAD CREATIVE
-              </span>
-            </div>
+<h1 className="font-black uppercase">
+  KOPOSQUAD
+  <span>CREATIVE</span>
+</h1>
 
-            <h1 className="mx-auto max-w-5xl text-5xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-              Tee kanavastasi
-              <span className="mt-3 block bg-gradient-to-r from-purple-300 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(168,85,247,0.25)]">
-                oman näköisesi
-              </span>
-            </h1>
+      <p className="creative-studio-description">
+        Ammattimainen visuaalinen ilme, yksilölliset grafiikat
+        ja henkilökohtainen apu sisällöntuottajille.
+        Rakennetaan yhdessä jotain, mikä erottuu.
+      </p>
 
-            <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-gray-300 md:text-xl">
-              Custom-overlayt, emote-grafiikat, kanavan visuaalinen ilme ja
-              henkilökohtainen striimausopastus samasta paikasta.
-            </p>
+      <div className="creative-studio-actions">
+        <a href="#palvelut">
+          TUTUSTU PALVELUIHIN →
+        </a>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <a
-                href="#palvelut"
-                className="rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-8 py-4 font-black uppercase shadow-[0_0_35px_rgba(168,85,247,0.3)] transition hover:-translate-y-1 hover:shadow-[0_0_50px_rgba(217,70,239,0.45)]"
-              >
-                Katso palvelut ↓
-              </a>
+        <div className="creative-studio-status">
+          <span />
+          Palvelut nyt tilattavissa
+        </div>
+      </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-purple-400/30 bg-black/35 px-6 py-4 font-bold text-purple-200 backdrop-blur-xl">
-                <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_12px_rgba(192,132,252,0.8)]" />
-                Palvelut nyt tilattavissa
-              </div>
-            </div>
-          </div>
-        </section>
+    </div>
+
+    <div className="creative-studio-visual">
+
+      <div className="creative-studio-corner corner-tl" />
+      <div className="creative-studio-corner corner-tr" />
+      <div className="creative-studio-corner corner-bl" />
+      <div className="creative-studio-corner corner-br" />
+
+      <div className="creative-studio-scan" />
+
+      <div className="creative-studio-visual-top">
+        CREATIVE / DESIGN LAB
+        <span>● ONLINE</span>
+      </div>
+
+<div className="creative-lab-display" aria-hidden="true">
+  <div className="creative-lab-orbit orbit-one" />
+  <div className="creative-lab-orbit orbit-two" />
+
+  <div className="creative-lab-core">
+    <small>CREATIVE SYSTEM</small>
+    <strong>CREATE.</strong>
+    <span>DESIGN WITHOUT LIMITS</span>
+  </div>
+
+  <div className="creative-lab-chip chip-design">
+    DESIGN
+  </div>
+
+  <div className="creative-lab-chip chip-motion">
+    MOTION
+  </div>
+
+  <div className="creative-lab-chip chip-edit">
+    EDITING
+  </div>
+
+  <div className="creative-lab-chip chip-brand">
+    BRANDING
+  </div>
+</div>
+
+      <div className="creative-studio-visual-bottom">
+<span>DESIGN</span>
+<span>EDITING</span>
+<span>CREATE</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div className="creative-studio-categories">
+
+    <div className="creative-category creative-category-purple">
+      <small>01 / VISUAL DESIGN</small>
+      <strong>GRAFIIKKA & OVERLAYT</strong>
+    </div>
+
+    <div className="creative-category creative-category-blue">
+      <small>02 / CONTENT CREATION</small>
+      <strong>EDITOINTI & SISÄLTÖ</strong>
+    </div>
+
+    <div className="creative-category creative-category-pink">
+      <small>03 / CREATOR SUPPORT</small>
+      <strong>OPASTUS & PALVELUT</strong>
+    </div>
+
+  </div>
+</section>
 
 {/* PALVELUT */
 <section
@@ -1923,14 +1977,10 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
     {/* PALVELUKORTIT */}
     <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {services.map((service, index) => (
-        <article
-          key={service.title}
-          className={`group relative flex min-h-[575px] flex-col overflow-hidden rounded-[30px] border p-8 transition-all duration-300 hover:-translate-y-2 ${
-            service.title === "Stream Overlay"
-              ? "border-fuchsia-400/35 bg-[linear-gradient(145deg,rgba(47,21,60,0.98),rgba(9,6,12,0.99))] shadow-[0_24px_80px_rgba(168,85,247,0.16)] hover:border-fuchsia-300/60 hover:shadow-[0_30px_95px_rgba(217,70,239,0.22)]"
-              : "border-purple-500/25 bg-[linear-gradient(145deg,rgba(31,18,39,0.97),rgba(8,6,11,0.99))] shadow-[0_20px_60px_rgba(0,0,0,0.45)] hover:border-purple-400/60 hover:shadow-[0_28px_90px_rgba(168,85,247,0.18)]"
-          }`}
-        >
+<article
+  key={service.title}
+  className={`creative-service-card creative-service-${index + 1} group relative flex min-h-[575px] flex-col overflow-hidden p-8`}
+>
           {/* YLÄHEHKU */}
           <div
             className={`pointer-events-none absolute inset-x-0 top-0 h-52 bg-gradient-to-b ${service.accent}`}
@@ -1998,7 +2048,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
 
           {/* NIMI */}
 <h3
-  className={`relative mt-7 font-black uppercase leading-[1.05] ${
+  className={`creative-service-title relative mt-7 font-black uppercase leading-[1.05] ${
     service.title === "Grafiikkapaketti"
       ? "text-[26px] md:text-[28px]"
       : "text-3xl md:text-[34px]"
@@ -2353,7 +2403,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
     className="pointer-events-none absolute -right-16 top-1/2 hidden w-[300px] -translate-y-1/2 rotate-[-10deg] object-contain opacity-[0.025] lg:block"
   />
 
-  <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-[28px] border border-purple-500/20 bg-black/30 px-8 py-9 backdrop-blur-xl md:flex-row md:px-10">
+  <div className="creative-availability relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-8 py-9 backdrop-blur-xl md:flex-row md:px-10">
     <div className="max-w-3xl">
       <p className="text-xs font-black uppercase tracking-[0.34em] text-purple-400">
         KOPOSQUAD CREATIVE
@@ -2409,7 +2459,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
               {processSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="group relative flex min-h-[255px] flex-col overflow-hidden rounded-3xl border border-purple-500/25 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.16),transparent_45%),linear-gradient(180deg,rgba(18,12,22,0.96),rgba(7,5,10,0.98))] p-7 shadow-[0_16px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-purple-400/50 hover:shadow-[0_20px_60px_rgba(168,85,247,0.12)]"
+                  className="creative-process-card group relative flex min-h-[255px] flex-col overflow-hidden p-7"
                 >
                   <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full bg-purple-600/10 blur-[55px] transition duration-300 group-hover:bg-purple-600/20" />
 
@@ -2470,7 +2520,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
                 {benefits.map((benefit) => (
                   <div
                     key={benefit.title}
-                    className="group relative min-h-[190px] overflow-hidden rounded-2xl border border-purple-500/20 bg-[linear-gradient(145deg,rgba(62,28,82,0.20),rgba(0,0,0,0.5))] p-7 transition duration-300 hover:-translate-y-1 hover:border-purple-400/45"
+                    className="creative-benefit-card group relative min-h-[190px] overflow-hidden p-7"
                   >
                     <div className="pointer-events-none absolute -right-14 -top-14 h-32 w-32 rounded-full bg-purple-600/10 blur-[50px] transition group-hover:bg-purple-600/20" />
 
@@ -2511,7 +2561,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
               {faqs.map(([question, answer]) => (
                 <div
                   key={question}
-                  className="group relative overflow-hidden rounded-2xl border border-purple-500/20 bg-black/40 p-6 backdrop-blur-xl transition duration-300 hover:border-purple-400/45 hover:bg-purple-500/[0.04]"
+                  className="creative-faq-card group relative overflow-hidden p-6 backdrop-blur-xl"
                 >
                   <div className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-purple-500 via-fuchsia-500/70 to-transparent opacity-60" />
 
@@ -2528,7 +2578,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
         <section className="relative overflow-hidden px-6 pb-28 pt-8">
           <div className="pointer-events-none absolute left-1/2 bottom-0 h-[400px] w-[900px] -translate-x-1/2 rounded-full bg-purple-700/12 blur-[170px]" />
 
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[34px] border border-purple-500/35 bg-[radial-gradient(circle_at_50%_0%,rgba(168,85,247,0.18),transparent_50%),linear-gradient(110deg,rgba(65,20,95,0.72),rgba(9,7,12,0.96),rgba(72,20,82,0.58))] p-10 text-center shadow-[0_0_80px_rgba(126,34,206,0.20)] md:p-14">
+          <div className="creative-final-panel relative mx-auto max-w-6xl overflow-hidden p-10 text-center md:p-14">
             <img
               src="/images/ks-logo.png.png"
               alt=""
@@ -2568,7 +2618,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
     }}
   >
     <form
-      className="relative my-auto w-full max-w-5xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.99),rgba(5,3,8,0.99))] p-6 shadow-[0_0_100px_rgba(126,34,206,0.30)] sm:p-8 md:p-10"
+      className="creative-reactor-modal relative my-auto w-full max-w-5xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.99),rgba(5,3,8,0.99))] p-6 shadow-[0_0_100px_rgba(126,34,206,0.30)] sm:p-8 md:p-10"
       onClick={(event) => event.stopPropagation()}
       onSubmit={(event) => {
         event.preventDefault();
@@ -2908,7 +2958,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
             onClick={() => setSelectedService(null)}
           >
             <div
-              className="relative my-auto w-full max-w-3xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.99),rgba(5,3,8,0.99))] p-6 shadow-[0_0_100px_rgba(126,34,206,0.30)] sm:p-8 md:p-10"
+              className="creative-reactor-modal relative my-auto w-full max-w-3xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.99),rgba(5,3,8,0.99))] p-6 shadow-[0_0_100px_rgba(126,34,206,0.30)] sm:p-8 md:p-10"
               onClick={(event) => event.stopPropagation()}
             >
               {/* MODAALIN TAUSTAELEMENTIT */}
@@ -3070,7 +3120,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
     }}
   >
     <form
-      className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(126,34,206,0.28)] sm:p-8 md:p-10"
+      className="creative-reactor-modal relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-purple-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(126,34,206,0.28)] sm:p-8 md:p-10"
       onClick={(event) => event.stopPropagation()}
       onSubmit={(event) => {
         event.preventDefault();
@@ -3468,7 +3518,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
             }}
           >
             <form
-              className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-violet-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(139,92,246,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(139,92,246,0.28)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
+              className="creative-reactor-modal relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-violet-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(139,92,246,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(139,92,246,0.28)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
               onClick={(event) => event.stopPropagation()}
               onSubmit={(event) => {
                 event.preventDefault();
@@ -3831,7 +3881,7 @@ selectedEmotePackage === "5" ? "39,99 €" : "59,99 €"
             }}
           >
             <form
-              className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-fuchsia-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(217,70,239,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(192,38,211,0.28)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
+              className="creative-reactor-modal relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-fuchsia-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(217,70,239,0.20),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(192,38,211,0.28)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
               onClick={(event) => event.stopPropagation()}
               onSubmit={(event) => {
                 event.preventDefault();
@@ -4292,7 +4342,7 @@ value={selectedEmotePackage === "5" ? "39.99" : "59.99"}
             }}
           >
             <form
-              className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-fuchsia-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.22),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(126,34,206,0.32)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
+              className="creative-reactor-modal relative my-auto w-full max-w-4xl overflow-hidden rounded-[32px] border border-fuchsia-400/35 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.22),transparent_42%),linear-gradient(145deg,rgba(24,12,31,0.995),rgba(5,3,8,0.995))] p-6 shadow-[0_0_110px_rgba(126,34,206,0.32)] sm:p-8 md:p-10 animate-[modalPop_220ms_cubic-bezier(0.16,1,0.3,1)]"
               onClick={(event) => event.stopPropagation()}
               onSubmit={async (event) => {
                 event.preventDefault();
@@ -4329,11 +4379,92 @@ value={selectedEmotePackage === "5" ? "39.99" : "59.99"}
               <div className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-fuchsia-600/15 blur-[90px]" />
               <div className="pointer-events-none absolute -bottom-32 -left-28 h-72 w-72 rounded-full bg-purple-700/15 blur-[100px]" />
 
-              <img
-                src="/images/ks-logo.png.png"
-                alt=""
-                className="pointer-events-none absolute -right-14 bottom-[-25px] w-[280px] rotate-[-12deg] object-contain opacity-[0.035]"
-              />
+<div className="creative-design-lab">
+
+  <div className="design-lab-workspace">
+
+    <div className="design-lab-preview">
+      <div className="design-lab-preview-label">
+        STREAM OVERLAY / PREVIEW
+      </div>
+
+      <div className="design-lab-art" />
+
+      <div className="design-lab-title">
+        YOUR BRAND
+        <span>YOUR STYLE</span>
+      </div>
+
+      <div className="design-lab-live">
+        ● LIVE STREAM
+      </div>
+
+      <div className="design-lab-selection" />
+    </div>
+
+    <div className="design-lab-sidebar">
+
+      <div className="design-lab-colors">
+        <small>COLOR SYSTEM</small>
+
+        <div className="design-lab-palette">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+
+      <div className="design-lab-font">
+        <small>TYPOGRAPHY</small>
+        <strong>Aa</strong>
+
+        <div className="design-lab-font-lines">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div className="design-lab-timeline">
+
+    <div className="design-lab-timeline-label">
+      <span>EDITING TIMELINE</span>
+      <span>● RENDERING</span>
+    </div>
+
+    <div className="design-lab-tracks">
+      {Array.from({ length: 14 }).map((_, index) => (
+        <span
+          key={index}
+          style={{
+            animationDelay: `${index * 0.15}s`,
+          }}
+        />
+      ))}
+
+      <div className="design-lab-playhead" />
+    </div>
+
+    <div className="design-lab-audio">
+      {Array.from({ length: 40 }).map((_, index) => (
+        <span
+          key={index}
+          style={{
+            height: `${5 + ((index * 7) % 15)}px`,
+            animationDelay: `${index * 0.07}s`,
+          }}
+        />
+      ))}
+    </div>
+
+  </div>
+
+</div>
 
               <button
                 type="button"

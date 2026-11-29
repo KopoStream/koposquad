@@ -1,0 +1,1544 @@
+/* KOPOSQUAD REACTOR 2.0 — CREATOR HUB */
+
+.reactor-tools-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 24px 55px;
+  border-bottom: 1px solid #7934b866;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 64px,
+      rgba(168, 85, 247, .055) 65px,
+      transparent 66px
+    ),
+    radial-gradient(
+      ellipse at 75% 40%,
+      #431477 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 10% 80%,
+      #24083e 0%,
+      transparent 50%
+    ),
+    #08050e;
+}
+
+.reactor-tools-hero-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: auto;
+}
+
+.reactor-tools-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid #22c55e44;
+  background: #22c55e0a;
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.reactor-tools-status > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 14px #22c55e;
+  animation: toolsPulse 2s infinite;
+}
+
+.reactor-tools-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 45px;
+  padding: 30px 0;
+}
+
+.reactor-tools-eyebrow {
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+}
+
+.reactor-tools-title {
+  font-size: clamp(58px, 7vw, 110px);
+  font-weight: 1000;
+  line-height: .95;
+  letter-spacing: -3px;
+  color: white;
+  text-shadow: 0 0 35px #a855f744;
+}
+
+.reactor-tools-title span {
+  display: block;
+  padding-bottom: 8px;
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #c084fc,
+    #9333ea,
+    #e879f9,
+    #ffffff
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: toolsGradient 5s linear infinite;
+}
+
+.reactor-tools-description {
+  max-width: 590px;
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #c4bace;
+}
+
+.reactor-tools-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 28px;
+  padding: 17px 26px;
+  background: linear-gradient(
+    110deg,
+    #7e22ce,
+    #c026d3
+  );
+  font-weight: 900;
+  color: white;
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+  transition: .3s;
+}
+
+.reactor-tools-launch:hover {
+  background: #a855f7;
+  transform: translateY(-3px);
+}
+
+.reactor-tools-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  isolation: isolate;
+}
+
+.reactor-tools-core::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: #9333ea44;
+  filter: blur(70px);
+  border-radius: 50%;
+  animation: toolsPulse 4s infinite;
+}
+
+.reactor-tools-core img {
+  position: relative;
+  width: 210px;
+  z-index: 2;
+  filter: drop-shadow(0 0 25px #a855f788);
+  animation: toolsFloat 5s ease-in-out infinite;
+}
+
+.reactor-core-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-one {
+  width: 300px;
+  height: 300px;
+  border: 3px solid #a855f733;
+  border-top-color: #d8b4fe;
+  border-bottom-color: #9333ea;
+  animation: toolsRotate 10s linear infinite;
+}
+
+.ring-two {
+  width: 325px;
+  height: 325px;
+  border: 2px dashed #a855f777;
+  animation: toolsRotate 25s linear infinite reverse;
+}
+
+.ring-three {
+  width: 350px;
+  height: 350px;
+  border: 1px solid #a855f733;
+  border-left-color: #e879f9;
+  border-right-color: #e879f9;
+  animation: toolsRotate 16s linear infinite;
+}
+
+.reactor-core-label {
+  position: absolute;
+  bottom: 0;
+  padding: 8px 18px;
+  background: #10091c;
+  border: 1px solid #a855f755;
+  color: #d8b4fe;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  z-index: 3;
+}
+
+.reactor-tools-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.reactor-tools-stats > div {
+  position: relative;
+  overflow: hidden;
+  padding: 25px 15px;
+  text-align: center;
+  border: 1px solid #a855f744;
+  background: linear-gradient(
+    135deg,
+    #32164c,
+    #100b18 75%
+  );
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.reactor-tools-stats > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: #d8b4fe;
+  box-shadow: 0 0 15px #a855f7;
+  animation: toolsScan 4s ease-in-out infinite alternate;
+}
+
+.reactor-tools-stats strong {
+  display: block;
+  color: #d8b4fe;
+  font-size: 36px;
+  font-weight: 1000;
+  text-shadow: 0 0 20px #a855f777;
+}
+
+.reactor-tools-stats span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #d1c4df;
+}
+
+.reactor-tools-stats .reactor-tools-online {
+  color: #4ade80;
+  text-shadow: 0 0 20px #22c55e77;
+  font-size: 28px;
+  line-height: 54px;
+}
+
+@keyframes toolsRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toolsGradient {
+  to { background-position: 300% 50%; }
+}
+
+@keyframes toolsPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+@keyframes toolsFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes toolsScan {
+  from { left: 0; }
+  to { left: 60%; }
+}
+
+@media (max-width: 900px) {
+  .reactor-tools-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reactor-tools-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reactor-tools-core {
+    min-height: 350px;
+    transform: scale(.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-tools-hero *,
+  .reactor-tools-hero *::before,
+  .reactor-tools-hero *::after {
+    animation: none !important;
+  }
+}
+/* =========================================
+   KOPOSQUAD - TOOL CENTER
+========================================= */
+
+.ks-tools-intro {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 24px 50px;
+  border-bottom: 1px solid #a855f733;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 55px,
+      #a855f708 56px,
+      transparent 57px
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      #38105e 0%,
+      #14091f 45%,
+      #07050b 100%
+    );
+}
+
+.ks-tools-intro-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: auto;
+  text-align: center;
+}
+
+.ks-tools-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.ks-tools-brand img {
+  width: 75px;
+  height: 65px;
+  object-fit: contain;
+  animation: ksToolLogo 4s ease-in-out infinite;
+}
+
+.ks-tools-brand span {
+  color: #d8b4fe;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.ks-tools-heading {
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 950;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.ks-tools-heading span {
+  background: linear-gradient(
+    110deg,
+    #a855f7,
+    #e9d5ff,
+    #9333ea,
+    #d946ef,
+    #a855f7
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: ksToolTitle 5s linear infinite;
+}
+
+.ks-tools-subtitle {
+  color: #b4adbf;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* HAKUKENTTÄ */
+
+.ks-tools-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 18px 25px;
+  background: linear-gradient(
+    110deg,
+    #241038,
+    #0c0912
+  );
+  border: 1px solid #a855f780;
+  box-shadow: 0 0 35px #9333ea20;
+  clip-path: polygon(
+    15px 0,
+    100% 0,
+    100% calc(100% - 15px),
+    calc(100% - 15px) 100%,
+    0 100%,
+    0 15px
+  );
+  transition: 0.3s;
+}
+
+.ks-tools-search:focus-within {
+  border-color: #d8b4fe;
+  box-shadow: inset 0 0 35px #9333ea30;
+}
+
+.ks-tools-search::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e9d5ff,
+    transparent
+  );
+  animation: ksToolScan 4s linear infinite;
+}
+
+.ks-tools-search > span:first-child {
+  color: #c084fc;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.ks-tools-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+.ks-tools-search input::placeholder {
+  color: #a59ab3;
+}
+
+.ks-tools-search-label {
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* KATEGORIOIDEN VÄRIT */
+
+.ks-category-0 {
+  --tool-accent: #a855f7;
+}
+
+.ks-category-1 {
+  --tool-accent: #38bdf8;
+}
+
+.ks-category-2 {
+  --tool-accent: #22c55e;
+}
+
+.ks-category-3 {
+  --tool-accent: #f472b6;
+}
+
+.ks-category-4 {
+  --tool-accent: #f59e0b;
+}
+
+/* KATEGORIAKORTIT */
+
+.ks-tools-navigation {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.ks-tools-nav-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 145px;
+  padding: 20px;
+  text-align: left;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tool-accent) 20%, #100b18),
+    #0b0810 85%
+  );
+
+  border: 1px solid
+    color-mix(in srgb, var(--tool-accent) 45%, transparent);
+
+  clip-path: polygon(
+    13px 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%,
+    0 13px
+  );
+
+  transition: transform 0.3s, background 0.3s;
+}
+
+.ks-tools-nav-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tool-accent) 35%, #100b18),
+    #0b0810
+  );
+}
+
+.ks-tools-nav-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 40%;
+  background: var(--tool-accent);
+  box-shadow: 0 0 15px var(--tool-accent);
+  animation: ksToolScan 4s ease-in-out infinite alternate;
+}
+
+.ks-tools-nav-card:nth-child(2)::before {
+  animation-delay: -1s;
+}
+
+.ks-tools-nav-card:nth-child(3)::before {
+  animation-delay: -2s;
+}
+
+.ks-tools-nav-card:nth-child(4)::before {
+  animation-delay: -3s;
+}
+
+.ks-tools-nav-icon {
+  color: var(--tool-accent);
+  font-size: 26px;
+  text-shadow: 0 0 15px var(--tool-accent);
+}
+
+.ks-tools-nav-card strong {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.ks-tools-nav-card small {
+  color: var(--tool-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ks-tools-nav-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 15px;
+  color: var(--tool-accent);
+  transition: transform 0.3s;
+}
+
+.ks-tools-nav-card:hover .ks-tools-nav-arrow {
+  transform: translateX(5px);
+}
+
+section[id^="tool-category-"] {
+  scroll-margin-top: 110px;
+}
+
+/* ANIMAATIOT */
+
+@keyframes ksToolTitle {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes ksToolScan {
+  from {
+    left: -40%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes ksToolLogo {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px #9333ea);
+    transform: translateY(0);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 22px #c084fc);
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .ks-tools-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ks-tools-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ks-tools-search-label {
+    display: none;
+  }
+
+  .ks-tools-brand span {
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-tools-intro *,
+  .ks-tools-intro *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ========================================
+   REACTOR 2.0 - TOOL COLLECTION
+======================================== */
+
+.ks-tools-page {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 64px,
+      rgba(168, 85, 247, 0.045) 65px,
+      transparent 66px
+    ),
+    radial-gradient(
+      ellipse at 0% 30%,
+      #210b35 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 100% 65%,
+      #160c30 0%,
+      transparent 40%
+    ),
+    #08050e;
+}
+
+/* KATEGORIOIDEN VÄRIT */
+
+.ks-tool-category.ks-category-0 {
+  --tool-rgb: 168, 85, 247;
+}
+
+.ks-tool-category.ks-category-1 {
+  --tool-rgb: 34, 211, 238;
+}
+
+.ks-tool-category.ks-category-2 {
+  --tool-rgb: 34, 197, 94;
+}
+
+.ks-tool-category.ks-category-3 {
+  --tool-rgb: 236, 72, 153;
+}
+
+.ks-tool-category.ks-category-4 {
+  --tool-rgb: 245, 158, 11;
+}
+
+/* KATEGORIOIDEN PÄÄPANEELIT */
+
+.ks-tool-category {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 110px;
+
+  border: 1px solid rgba(var(--tool-rgb), 0.3);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(var(--tool-rgb), 0.035) 41px,
+      transparent 42px
+    ),
+    linear-gradient(
+      120deg,
+      rgba(var(--tool-rgb), 0.13),
+      #0c0913 45%,
+      #09070e
+    );
+
+  clip-path: polygon(
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%,
+    0 22px
+  );
+
+  transition: border-color 0.4s ease;
+}
+
+.ks-tool-category:hover {
+  border-color: rgba(var(--tool-rgb), 0.7);
+}
+
+.ks-tool-category::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--tool-rgb)),
+    white,
+    transparent
+  );
+  box-shadow: 0 0 20px rgb(var(--tool-rgb));
+  animation: ksToolEdge 6s linear infinite;
+  pointer-events: none;
+}
+
+.ks-tool-category h2 {
+  color: rgb(var(--tool-rgb));
+  text-shadow: 0 0 22px rgba(var(--tool-rgb), 0.5);
+}
+
+.ks-tool-category > div > div > span:first-child {
+  border-radius: 0;
+  border-color: rgba(var(--tool-rgb), 0.5);
+  background: rgba(var(--tool-rgb), 0.12);
+  color: rgb(var(--tool-rgb));
+  box-shadow: 0 0 20px rgba(var(--tool-rgb), 0.25);
+}
+
+/* YKSITTÄISET TYÖKALUKORTIT */
+
+.ks-tool-card {
+  isolation: isolate;
+
+  border: 1px solid rgba(var(--tool-rgb), 0.35);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(var(--tool-rgb), 0.04) 29px,
+      transparent 30px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(var(--tool-rgb), 0.19),
+      #100b19 48%,
+      #0a0810
+    );
+
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.ks-tool-card:hover {
+  transform: translateY(-5px);
+  border-color: rgb(var(--tool-rgb));
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(var(--tool-rgb), 0.3),
+      #130d20 55%,
+      #0a0810
+    );
+}
+
+/* LIIKKUVAT NEONREUNAT */
+
+.ks-tool-card::before,
+.ks-tool-card::after {
+  content: "";
+  position: absolute;
+  width: 45%;
+  height: 2px;
+  left: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--tool-rgb)),
+    white,
+    transparent
+  );
+
+  box-shadow: 0 0 15px rgb(var(--tool-rgb));
+}
+
+.ks-tool-card::before {
+  top: 0;
+  animation: ksToolEdge 4s linear infinite;
+}
+
+.ks-tool-card::after {
+  bottom: 0;
+  animation: ksToolEdge 5s linear infinite reverse;
+}
+
+.ks-tool-card:nth-child(2)::before {
+  animation-delay: -1s;
+}
+
+.ks-tool-card:nth-child(3)::before {
+  animation-delay: -2s;
+}
+
+.ks-tool-card:nth-child(4)::before {
+  animation-delay: -3s;
+}
+
+/* VANHAN VIOLETIN YLÄREUNAN POISTO */
+
+.ks-tool-card > div:first-child {
+  display: none;
+}
+
+/* LOGOT */
+
+.ks-tool-card img {
+  filter: drop-shadow(
+    0 0 7px rgba(var(--tool-rgb), 0.6)
+  );
+
+  animation: ksToolLogo 4s ease-in-out infinite;
+}
+
+.ks-tool-card > div.flex > div:first-child {
+  border-radius: 0;
+  border-color: rgba(var(--tool-rgb), 0.5);
+
+  background: linear-gradient(
+    135deg,
+    rgba(var(--tool-rgb), 0.22),
+    #09070e
+  );
+
+  box-shadow: 0 0 20px rgba(var(--tool-rgb), 0.2);
+}
+
+/* ANIMOIDUT NIMET */
+
+.ks-tool-name {
+  font-size: clamp(14px, 0.95vw, 18px);
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 20%,
+    #ffffff 35%,
+    rgb(var(--tool-rgb)) 50%,
+    #ffffff 65%,
+    #ffffff 80%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: ksToolName 5s linear infinite;
+}
+
+.ks-tool-card:nth-child(2) .ks-tool-name {
+  animation-delay: -1.5s;
+}
+
+.ks-tool-card:nth-child(3) .ks-tool-name {
+  animation-delay: -3s;
+}
+
+/* KUVAUKSET */
+
+.ks-tool-card p {
+  color: #bcb5c9;
+}
+
+/* PAINIKKEET */
+
+.ks-tool-card a,
+.ks-tool-card button,
+.ks-tool-category > div > button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+
+  border: 1px solid rgba(var(--tool-rgb), 0.35);
+
+  background: linear-gradient(
+    110deg,
+    rgba(var(--tool-rgb), 0.13),
+    rgba(var(--tool-rgb), 0.03)
+  );
+
+  color: #f5efff;
+  font-size: 12px;
+
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+
+  transition: all 0.3s ease;
+}
+
+.ks-tool-card a:hover,
+.ks-tool-card button:hover,
+.ks-tool-category > div > button:hover {
+  background: rgba(var(--tool-rgb), 0.25);
+  border-color: rgb(var(--tool-rgb));
+  color: white;
+  text-shadow: 0 0 10px rgb(var(--tool-rgb));
+}
+
+.ks-tool-card a > span,
+.ks-tool-card button > span {
+  color: rgb(var(--tool-rgb));
+}
+
+/* PAINIKKEIDEN VALOPYYHKÄISY */
+
+.ks-tool-card a::after,
+.ks-tool-card button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 70%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.ks-tool-card a:hover::after,
+.ks-tool-card button:hover::after {
+  transform: translateX(120%);
+}
+
+/* LÖYDÄ LISÄÄ TYÖKALUJA */
+
+.ks-tools-suggestion {
+  border: 1px solid rgba(168, 85, 247, 0.5);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(168, 85, 247, 0.05) 36px,
+      transparent 37px
+    ),
+    linear-gradient(
+      110deg,
+      #2b1047,
+      #100a19,
+      #210a35
+    );
+
+  clip-path: polygon(
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%,
+    0 22px
+  );
+}
+
+.ks-tools-suggestion::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a855f7,
+    white,
+    transparent
+  );
+
+  box-shadow: 0 0 20px #a855f7;
+  animation: ksToolEdge 5s linear infinite;
+}
+
+.ks-tools-suggestion a {
+  border-radius: 0;
+
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.ks-tools-suggestion h2 {
+  text-shadow: 0 0 25px rgba(168, 85, 247, 0.65);
+}
+
+/* ANIMAATIOT */
+
+@keyframes ksToolEdge {
+  from {
+    left: -45%;
+  }
+
+  to {
+    left: 110%;
+  }
+}
+
+@keyframes ksToolName {
+  from {
+    background-position: 250% center;
+  }
+
+  to {
+    background-position: 0% center;
+  }
+}
+
+@keyframes ksToolLogo {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-tool-category::before,
+  .ks-tool-card::before,
+  .ks-tool-card::after,
+  .ks-tool-card img,
+  .ks-tool-name,
+  .ks-tools-suggestion::before {
+    animation: none;
+  }
+}
+/* =========================================
+   REACTOR 2.0 - TOOLS FINAL ANIMATIONS
+========================================= */
+
+/* KOKO SIVUN TAUSTA */
+
+.ks-tools-page {
+  isolation: isolate;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 65px,
+      rgba(168, 85, 247, 0.055) 66px,
+      transparent 67px
+    ),
+    radial-gradient(
+      ellipse at 0% 20%,
+      #2b0d42 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 100% 50%,
+      #1d103c 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 0% 85%,
+      #250b40 0%,
+      transparent 35%
+    ),
+    #08050e;
+}
+
+/* KS-TAUSTALOGOT */
+
+.ks-tools-page::before,
+.ks-tools-page::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+
+  background-image: url("/images/publicog-image.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: -1;
+
+  animation: ksToolsWatermark 12s ease-in-out infinite;
+}
+
+.ks-tools-page::before {
+  top: 28%;
+  left: -70px;
+  transform: rotate(-15deg);
+}
+
+.ks-tools-page::after {
+  top: 65%;
+  right: -70px;
+  transform: rotate(15deg);
+  animation-delay: -6s;
+}
+
+/* KATEGORIOIDEN LIIKKUVA TAUSTAVALO */
+
+.ks-tool-category {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(var(--tool-rgb), 0.045) 41px,
+      transparent 42px
+    ),
+    linear-gradient(
+      115deg,
+      rgba(var(--tool-rgb), 0.22),
+      #0c0913 35%,
+      rgba(var(--tool-rgb), 0.07) 65%,
+      #09070e
+    );
+
+  background-size: 100% 100%, 220% 220%;
+
+  animation: ksToolsCategoryGlow 9s ease-in-out infinite;
+}
+
+.ks-tool-category:nth-child(2n) {
+  animation-delay: -4s;
+}
+
+/* KATEGORIOIDEN OTSIKOT */
+
+.ks-tool-category h2 {
+  animation: ksToolsTitleGlow 4s ease-in-out infinite;
+}
+
+/* KORTTIEN VOIMAKKAAMMAT VÄRIT */
+
+.ks-tool-card {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(var(--tool-rgb), 0.065) 29px,
+      transparent 30px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(var(--tool-rgb), 0.28),
+      #130d1d 50%,
+      #09070e
+    );
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    filter 0.35s ease;
+}
+
+.ks-tool-card:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.18);
+  border-color: rgb(var(--tool-rgb));
+}
+
+/* KORTTIEN LIIKKUVA VALOPYYHKÄISY */
+
+.ks-tool-card::after {
+  top: 0;
+  bottom: auto;
+  left: -100%;
+
+  width: 65%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(var(--tool-rgb), 0.06) 35%,
+    rgba(var(--tool-rgb), 0.23) 50%,
+    rgba(255, 255, 255, 0.12) 53%,
+    transparent 80%
+  );
+
+  box-shadow: none;
+  transform: skewX(-20deg);
+  pointer-events: none;
+
+  animation: ksToolsCardSweep 9s ease-in-out infinite;
+}
+
+.ks-tool-card:nth-child(2)::after {
+  animation-delay: -2s;
+}
+
+.ks-tool-card:nth-child(3)::after {
+  animation-delay: -4s;
+}
+
+.ks-tool-card:nth-child(4)::after {
+  animation-delay: -6s;
+}
+
+/* TYÖKALUJEN NIMIEN KORJAUS */
+
+.ks-tool-name {
+  font-size: clamp(12px, 0.85vw, 17px);
+  letter-spacing: -0.35px;
+
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+
+  padding-right: 0;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 10%,
+    #ffffff 30%,
+    rgb(var(--tool-rgb)) 48%,
+    #ffffff 65%,
+    #ffffff 90%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: ksToolName 4s linear infinite;
+}
+
+/* OHJELMIEN LOGOJEN NEONKEHYKSET */
+
+.ks-tool-card > div.flex > div:first-child {
+  position: relative;
+
+  border: 1px solid rgba(var(--tool-rgb), 0.65);
+
+  background: linear-gradient(
+    135deg,
+    rgba(var(--tool-rgb), 0.3),
+    #09070e
+  );
+
+  animation: ksToolsIconFrame 3s ease-in-out infinite;
+}
+
+.ks-tool-card img {
+  animation: ksToolsIconFloat 4s ease-in-out infinite;
+}
+
+/* ALIMMAN OSION OTSIKKO */
+
+.ks-tools-suggestion h2 {
+  background: linear-gradient(
+    110deg,
+    #ffffff 15%,
+    #ffffff 30%,
+    #c084fc 45%,
+    #a855f7 50%,
+    #ffffff 70%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: ksToolName 5s linear infinite;
+}
+
+/* ALIMMAN OSION TAUSTA */
+
+.ks-tools-suggestion {
+  background-size: 100% 100%, 200% 200%;
+
+  animation: ksToolsCategoryGlow 8s ease-in-out infinite;
+}
+
+/* EHDOTA TYÖKALUA -PAINIKE */
+
+.ks-tools-suggestion a,
+.ks-tools-suggestion button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+
+  background: linear-gradient(
+    110deg,
+    #6d28d9,
+    #a855f7,
+    #c026d3,
+    #6d28d9
+  );
+
+  background-size: 300% 100%;
+
+  animation: ksToolsButtonGlow 4s linear infinite;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.ks-tools-suggestion a:hover,
+.ks-tools-suggestion button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.3);
+}
+
+.ks-tools-suggestion a::after,
+.ks-tools-suggestion button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 70%
+  );
+
+  transform: translateX(-150%);
+  animation: ksToolsButtonSweep 5s infinite;
+  pointer-events: none;
+}
+
+/* =========================================
+   ANIMAATIOT
+========================================= */
+
+@keyframes ksToolsCategoryGlow {
+  0%, 100% {
+    background-position: center, 0% 50%;
+  }
+
+  50% {
+    background-position: center, 100% 50%;
+  }
+}
+
+@keyframes ksToolsTitleGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(var(--tool-rgb), 0.3),
+      0 0 20px rgba(var(--tool-rgb), 0.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 12px rgba(var(--tool-rgb), 0.8),
+      0 0 30px rgba(var(--tool-rgb), 0.5);
+  }
+}
+
+@keyframes ksToolsCardSweep {
+  0%, 15% {
+    left: -100%;
+  }
+
+  45%, 100% {
+    left: 150%;
+  }
+}
+
+@keyframes ksToolsIconFrame {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(var(--tool-rgb), 0.2),
+      inset 0 0 8px rgba(var(--tool-rgb), 0.1);
+  }
+
+  50% {
+    box-shadow:
+      0 0 18px rgba(var(--tool-rgb), 0.65),
+      inset 0 0 12px rgba(var(--tool-rgb), 0.25);
+  }
+}
+
+@keyframes ksToolsIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ksToolsButtonGlow {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes ksToolsButtonSweep {
+  0%, 30% {
+    transform: translateX(-150%);
+  }
+
+  65%, 100% {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes ksToolsWatermark {
+  0%, 100% {
+    opacity: 0.04;
+  }
+
+  50% {
+    opacity: 0.09;
+  }
+}
+
+/* VÄHENNETYN LIIKKEEN TUKI */
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-tools-page::before,
+  .ks-tools-page::after,
+  .ks-tool-category,
+  .ks-tool-category h2,
+  .ks-tool-card::after,
+  .ks-tool-card img,
+  .ks-tool-card > div.flex > div:first-child,
+  .ks-tool-name,
+  .ks-tools-suggestion,
+  .ks-tools-suggestion h2,
+  .ks-tools-suggestion a,
+  .ks-tools-suggestion button,
+  .ks-tools-suggestion a::after,
+  .ks-tools-suggestion button::after {
+    animation: none;
+  }
+}
