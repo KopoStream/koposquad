@@ -1,0 +1,357 @@
+/* =========================================
+   KOPOSQUADTV – REACTOR SYSTEM
+========================================= */
+/* =========================================
+   KOPOSQUADTV — REACTOR ANIMATIONS
+========================================= */
+
+.reactor-tv {
+  --tv-energy: #a855f7;
+  --tv-light: #e9b8ff;
+  --tv-glow: rgba(168, 85, 247, 0.35);
+}
+
+.reactor-tv.reactor-tv-live {
+  --tv-energy: #22c55e;
+  --tv-light: #86efac;
+  --tv-glow: rgba(34, 197, 94, 0.35);
+}
+
+/* PÄÄOTSIKKO */
+
+.reactor-tv h2 {
+  animation: ksTvTitleGlow 4s ease-in-out infinite;
+}
+
+@keyframes ksTvTitleGlow {
+  0%, 100% {
+    text-shadow: 0 0 12px var(--tv-glow);
+  }
+
+  50% {
+    text-shadow: 0 0 30px var(--tv-glow);
+  }
+}
+
+/* TV-TEKSTIN VALOEFEKTI */
+
+.reactor-tv h2 span {
+  background: linear-gradient(
+    110deg,
+    var(--tv-energy) 15%,
+    var(--tv-light) 45%,
+    var(--tv-energy) 75%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: ksTvTextFlow 5s linear infinite;
+}
+
+@keyframes ksTvTextFlow {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* PÄÄPANEELI */
+
+.reactor-tv-panel {
+  position: relative;
+  isolation: isolate;
+
+  border: 1px solid var(--tv-glow);
+  border-radius: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.07),
+    rgba(8, 5, 14, 0.94) 50%,
+    rgba(168, 85, 247, 0.08)
+  );
+
+  clip-path: polygon(
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%,
+    0 24px
+  );
+}
+
+/* PANEELIN LIIKKUVAT VALOPALKIT */
+
+.reactor-tv-panel::before,
+.reactor-tv-panel::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 35%;
+  pointer-events: none;
+  z-index: 5;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tv-energy),
+    var(--tv-light),
+    transparent
+  );
+
+  box-shadow: 0 0 16px var(--tv-energy);
+}
+
+.reactor-tv-panel::before {
+  top: 0;
+  left: 0;
+
+  animation: ksTvTopEnergy 6s ease-in-out infinite;
+}
+
+.reactor-tv-panel::after {
+  bottom: 0;
+  right: 0;
+
+  animation: ksTvBottomEnergy 6s ease-in-out infinite;
+}
+
+@keyframes ksTvTopEnergy {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(175%);
+  }
+}
+
+@keyframes ksTvBottomEnergy {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-175%);
+  }
+}
+
+/* LOGON ENERGIAKEHÄT */
+
+.reactor-tv-panel :has(> img.h-52) {
+  position: relative;
+  isolation: isolate;
+}
+
+.reactor-tv-panel :has(> img.h-52)::before,
+.reactor-tv-panel :has(> img.h-52)::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.reactor-tv-panel :has(> img.h-52)::before {
+  inset: -8px;
+
+  border: 2px solid transparent;
+  border-top-color: var(--tv-light);
+  border-bottom-color: var(--tv-energy);
+
+  animation: ksTvOrbit 5s linear infinite;
+}
+
+.reactor-tv-panel :has(> img.h-52)::after {
+  inset: -17px;
+
+  border: 1px dashed var(--tv-energy);
+  opacity: 0.45;
+
+  animation: ksTvOrbit 14s linear infinite reverse;
+}
+
+@keyframes ksTvOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* LOGON HEHKU */
+
+.reactor-tv-panel img.h-52 {
+  animation: ksTvLogoGlow 4s ease-in-out infinite;
+}
+
+@keyframes ksTvLogoGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px var(--tv-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 38px var(--tv-glow);
+  }
+}
+
+/* PAINIKKEET */
+
+.reactor-tv-panel a {
+  position: relative;
+  isolation: isolate;
+
+  border-radius: 0;
+
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.reactor-tv-panel a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 40%;
+  height: 2px;
+
+  background: var(--tv-light);
+  box-shadow: 0 0 10px var(--tv-energy);
+
+  pointer-events: none;
+
+  animation: ksTvButtonEnergy 3s ease-in-out infinite;
+}
+
+.reactor-tv-panel a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+
+@keyframes ksTvButtonEnergy {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(150%);
+  }
+}
+
+/* ALAREUNAN TIETOKORTIT */
+
+.reactor-tv-panel > .grid > div:not(.mx-auto):not(.text-center) {
+  position: relative;
+
+  transition: background-color 0.3s ease;
+}
+
+.reactor-tv-panel > .grid > div:not(.mx-auto):not(.text-center)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+
+  width: 80%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tv-energy),
+    transparent
+  );
+
+  animation: ksTvStatsGlow 4s ease-in-out infinite;
+}
+
+.reactor-tv-panel > .grid > div:not(.mx-auto):not(.text-center):nth-child(2)::after {
+  animation-delay: 1s;
+}
+
+.reactor-tv-panel > .grid > div:not(.mx-auto):not(.text-center):nth-child(3)::after {
+  animation-delay: 2s;
+}
+
+.reactor-tv-panel > .grid > div:not(.mx-auto):not(.text-center):hover {
+  background-color: var(--tv-glow);
+}
+
+@keyframes ksTvStatsGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-tv-panel {
+    clip-path: polygon(
+      12px 0,
+      100% 0,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      0 100%,
+      0 12px
+    );
+  }
+}
+
+/* VÄHENNETYT ANIMAATIOT */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-tv *,
+  .reactor-tv *::before,
+  .reactor-tv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* LOGON HOVER-KORJAUS */
+
+.reactor-tv-panel :has(> img.h-52),
+.reactor-tv-panel :has(> img.h-52):hover {
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 50% !important;
+}
+
+.reactor-tv-panel :has(> img.h-52)::before,
+.reactor-tv-panel :has(> img.h-52)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+
+.reactor-tv-panel img.h-52,
+.reactor-tv-panel img.h-52:hover {
+  border-radius: 50% !important;
+  background: transparent !important;
+  filter: none !important;
+}

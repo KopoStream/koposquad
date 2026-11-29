@@ -1,0 +1,1352 @@
+
+/* =========================================
+   KOPOSQUAD HERO – REACTOR SYSTEM
+========================================= */
+
+/* STREAM TEAM */
+
+.reactor-hero-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  color: #d8b4fe;
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+}
+
+.reactor-hero-label::before,
+.reactor-hero-label::after {
+  content: "";
+  width: 65px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c084fc
+  );
+
+  box-shadow: 0 0 12px #a855f7;
+}
+
+.reactor-hero-label::after {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   PÄÄPAINIKKEET
+========================================= */
+
+.reactor-hero-actions a {
+  position: relative;
+  border-radius: 0;
+
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+/* HAE MUKAAN */
+
+.reactor-hero-actions a[href="#rekry"] {
+  border: 1px solid #d8b4fe;
+
+  background: linear-gradient(
+    110deg,
+    #581c87,
+    #9333ea,
+    #a21caf
+  );
+
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+/* KATSO LIVET */
+
+.reactor-hero-actions a[href="#live"] {
+  border: 1px solid rgba(192, 132, 252, 0.65);
+
+  background: linear-gradient(
+    135deg,
+    rgba(46, 16, 75, 0.95),
+    rgba(8, 5, 15, 0.95)
+  );
+
+  color: #e9d5ff;
+}
+
+/* PÄÄPAINIKKEIDEN NEONREUNAT */
+
+.reactor-hero-actions a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 45%;
+  height: 2px;
+
+  background: #e9d5ff;
+  box-shadow: 0 0 15px #c084fc;
+  pointer-events: none;
+}
+
+.reactor-hero-actions a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 14px;
+  width: 35%;
+  height: 2px;
+
+  background: #c084fc;
+  box-shadow: 0 0 15px #a855f7;
+  pointer-events: none;
+}
+
+.reactor-hero-actions a:hover {
+  border-color: #ffffff;
+  filter: brightness(1.2);
+}
+
+/* =========================================
+   SOME- JA KAUPPAPAINIKKEET
+========================================= */
+
+.reactor-hero-socials a {
+  --hero-social-color: #a855f7;
+
+  position: relative;
+  min-width: 115px;
+
+  border-radius: 0;
+  border: 1px solid var(--hero-social-color);
+
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--hero-social-color) 22%,
+      #08050e
+    ),
+    #0b0711
+  );
+
+  color: #ffffff;
+  font-weight: 800;
+
+  clip-path: polygon(
+    9px 0,
+    100% 0,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    0 100%,
+    0 9px
+  );
+}
+
+/* PALVELUIDEN OMAT VÄRIT */
+
+.reactor-hero-socials a[href*="twitch.tv"] {
+  --hero-social-color: #9146ff;
+}
+
+.reactor-hero-socials a[href*="youtube.com"] {
+  --hero-social-color: #ff3030;
+}
+
+.reactor-hero-socials a[href*="instagram.com"] {
+  --hero-social-color: #ec4899;
+}
+
+.reactor-hero-socials a[href*="discord"] {
+  --hero-social-color: #818cf8;
+}
+
+.reactor-hero-socials a:last-child {
+  --hero-social-color: #d946ef;
+}
+
+/* SOMEPAINIKKEIDEN NEONREUNAT */
+
+.reactor-hero-socials a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 9px;
+  width: 40%;
+  height: 2px;
+
+  background: var(--hero-social-color);
+  box-shadow: 0 0 12px var(--hero-social-color);
+  pointer-events: none;
+}
+
+.reactor-hero-socials a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 9px;
+  width: 30%;
+  height: 2px;
+
+  background: var(--hero-social-color);
+  box-shadow: 0 0 12px var(--hero-social-color);
+  pointer-events: none;
+}
+
+.reactor-hero-socials a:hover {
+  border-color: var(--hero-social-color);
+
+  background: color-mix(
+    in srgb,
+    var(--hero-social-color) 35%,
+    #08050e
+  );
+}
+
+/* NÄPPÄIMISTÖLLÄ KÄYTTÄMINEN */
+
+.reactor-hero-actions a:focus-visible,
+.reactor-hero-socials a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+/* =========================================
+   MOBIILINÄKYMÄ
+========================================= */
+
+@media (max-width: 640px) {
+  .reactor-hero-label {
+    gap: 12px;
+    letter-spacing: 0.35em;
+  }
+
+  .reactor-hero-label::before,
+  .reactor-hero-label::after {
+    width: 25px;
+  }
+
+  .reactor-hero-actions {
+    width: 100%;
+  }
+
+  .reactor-hero-actions a {
+    width: 100%;
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .reactor-hero-socials {
+    gap: 10px;
+  }
+
+  .reactor-hero-socials a {
+    min-width: 90px;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   HERO 4.0 – UNLEASHED ENERGY
+========================================= */
+
+/* KOPOSQUAD OTSIKKO */
+
+section:has(.reactor-hero-label) h1 {
+  position: relative;
+  isolation: isolate;
+
+  animation:
+    unleashedTitleEnter 1.5s
+    cubic-bezier(0.16, 1, 0.3, 1) both,
+    unleashedTitleGlow 4s 1.5s
+    ease-in-out infinite;
+}
+
+@keyframes unleashedTitleEnter {
+  0% {
+    opacity: 0;
+    transform: scale(1.2) translateY(25px);
+    filter: blur(10px);
+  }
+
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes unleashedTitleGlow {
+  0%, 100% {
+    filter: drop-shadow(
+      0 0 10px rgba(168, 85, 247, 0.2)
+    );
+  }
+
+  50% {
+    filter: drop-shadow(
+      0 0 25px rgba(168, 85, 247, 0.55)
+    );
+  }
+}
+
+/* =========================================
+   VAPAASTI LIIKKUVA ENERGIA
+========================================= */
+
+section:has(.reactor-hero-label) h1::before {
+  content: "";
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 65%;
+  height: 220%;
+
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.45) 0%,
+    rgba(126, 34, 206, 0.2) 30%,
+    rgba(88, 28, 135, 0.05) 55%,
+    transparent 75%
+  );
+
+  filter: blur(45px);
+
+  animation: unleashedEnergyOne
+    6s ease-in-out infinite;
+}
+
+@keyframes unleashedEnergyOne {
+  0%, 100% {
+    transform: translate(-75%, -50%) scale(0.8);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translate(-25%, -50%) scale(1.3);
+    opacity: 0.9;
+  }
+}
+
+/* TOINEN ENERGIAPILVI */
+
+section:has(.reactor-hero-label) h1::after {
+  content: "";
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 55%;
+  height: 200%;
+
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(217, 70, 239, 0.35) 0%,
+    rgba(147, 51, 234, 0.15) 35%,
+    transparent 75%
+  );
+
+  filter: blur(50px);
+
+  animation: unleashedEnergyTwo
+    8s ease-in-out infinite;
+}
+
+@keyframes unleashedEnergyTwo {
+  0%, 100% {
+    transform: translate(-20%, -50%) scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate(-90%, -50%) scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+/* =========================================
+   STREAM TEAM
+========================================= */
+
+.reactor-hero-label {
+  position: relative;
+
+  animation: unleashedLabelEnter 1.3s both;
+}
+
+@keyframes unleashedLabelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    letter-spacing: 18px;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 8px;
+  }
+}
+
+.reactor-hero-label::before,
+.reactor-hero-label::after {
+  width: 130px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9333ea,
+    #e9d5ff,
+    #9333ea,
+    transparent
+  );
+
+  background-size: 300% 100%;
+
+  box-shadow: 0 0 12px #a855f7;
+
+  animation: unleashedBeam 2.5s linear infinite;
+}
+
+.reactor-hero-label::after {
+  animation-direction: reverse;
+}
+
+@keyframes unleashedBeam {
+  from {
+    background-position: 300% 0;
+  }
+
+  to {
+    background-position: -300% 0;
+  }
+}
+
+/* =========================================
+   PÄÄPAINIKKEET
+========================================= */
+
+.reactor-hero-actions {
+  animation: unleashedActionsEnter
+    1s 0.5s both;
+}
+
+@keyframes unleashedActionsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reactor-hero-actions a {
+  position: relative;
+  min-height: 60px;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* HAE MUKAAN */
+
+.reactor-hero-actions a:first-child {
+  background: linear-gradient(
+    110deg,
+    #581c87,
+    #9333ea,
+    #c026d3,
+    #9333ea,
+    #581c87
+  );
+
+  background-size: 400% 100%;
+
+  animation: unleashedButtonEnergy
+    4s linear infinite;
+}
+
+@keyframes unleashedButtonEnergy {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 400% 50%;
+  }
+}
+
+/* LIIKKUVAT NEONREUNAT */
+
+.reactor-hero-actions a::before,
+.reactor-hero-socials a::before {
+  animation: unleashedTopLight
+    2.5s linear infinite;
+}
+
+.reactor-hero-actions a::after,
+.reactor-hero-socials a::after {
+  animation: unleashedBottomLight
+    2.5s linear infinite;
+}
+
+@keyframes unleashedTopLight {
+  0% {
+    left: 0%;
+    width: 15%;
+    opacity: 0.3;
+  }
+
+  50% {
+    width: 45%;
+    opacity: 1;
+  }
+
+  100% {
+    left: 85%;
+    width: 15%;
+    opacity: 0.3;
+  }
+}
+
+@keyframes unleashedBottomLight {
+  0% {
+    right: 0%;
+    width: 15%;
+    opacity: 0.3;
+  }
+
+  50% {
+    width: 45%;
+    opacity: 1;
+  }
+
+  100% {
+    right: 85%;
+    width: 15%;
+    opacity: 0.3;
+  }
+}
+
+.reactor-hero-actions a:hover {
+  transform: translateY(-6px) scale(1.05);
+  filter: brightness(1.3);
+}
+
+/* =========================================
+   SOMEPAINIKKEET
+========================================= */
+
+.reactor-hero-socials {
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.reactor-hero-socials a {
+  position: relative;
+
+  min-height: 48px;
+  min-width: 110px;
+
+  animation: unleashedSocialEnter
+    0.9s backwards;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    background 0.3s ease;
+}
+
+@keyframes unleashedSocialEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reactor-hero-socials a:nth-child(1) {
+  --social-energy: #9146ff;
+  animation-delay: 0.8s;
+}
+
+.reactor-hero-socials a:nth-child(2) {
+  --social-energy: #ff0033;
+  animation-delay: 1s;
+}
+
+.reactor-hero-socials a:nth-child(3) {
+  --social-energy: #ec4899;
+  animation-delay: 1.2s;
+}
+
+.reactor-hero-socials a:nth-child(4) {
+  --social-energy: #5865f2;
+  animation-delay: 1.4s;
+}
+
+.reactor-hero-socials a:nth-child(5) {
+  --social-energy: #d946ef;
+  animation-delay: 1.6s;
+}
+
+.reactor-hero-socials a {
+  background-image: radial-gradient(
+    ellipse at bottom,
+    color-mix(
+      in srgb,
+      var(--social-energy, #9333ea) 25%,
+      transparent
+    ),
+    #09060f 80%
+  );
+}
+
+.reactor-hero-socials a:hover {
+  transform: translateY(-8px) scale(1.08);
+
+  filter: drop-shadow(
+    0 0 12px var(--social-energy, #9333ea)
+  );
+
+  background-image: radial-gradient(
+    ellipse at bottom,
+    color-mix(
+      in srgb,
+      var(--social-energy, #9333ea) 60%,
+      transparent
+    ),
+    #09060f 90%
+  );
+}
+
+.reactor-hero-socials a:nth-child(2)::before,
+.reactor-hero-socials a:nth-child(2)::after {
+  animation-delay: 0.4s;
+}
+
+.reactor-hero-socials a:nth-child(3)::before,
+.reactor-hero-socials a:nth-child(3)::after {
+  animation-delay: 0.8s;
+}
+
+.reactor-hero-socials a:nth-child(4)::before,
+.reactor-hero-socials a:nth-child(4)::after {
+  animation-delay: 1.2s;
+}
+
+.reactor-hero-socials a:nth-child(5)::before,
+.reactor-hero-socials a:nth-child(5)::after {
+  animation-delay: 1.6s;
+}
+
+/* =========================================
+   MOBIILI
+========================================= */
+
+@media (max-width: 640px) {
+  .reactor-hero-label {
+    letter-spacing: 5px;
+    animation: none;
+  }
+
+  .reactor-hero-label::before,
+  .reactor-hero-label::after {
+    width: 25px;
+  }
+
+  .reactor-hero-socials {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .reactor-hero-socials a {
+    min-width: 85px;
+    min-height: 42px;
+  }
+
+  section:has(.reactor-hero-label) h1::before,
+  section:has(.reactor-hero-label) h1::after {
+    filter: blur(25px);
+  }
+}
+
+/* =========================================
+   VÄHENNETTY LIIKE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  section:has(.reactor-hero-label) h1,
+  section:has(.reactor-hero-label) h1::before,
+  section:has(.reactor-hero-label) h1::after,
+  .reactor-hero-label,
+  .reactor-hero-label::before,
+  .reactor-hero-label::after,
+  .reactor-hero-actions,
+  .reactor-hero-socials,
+  .reactor-hero-actions a,
+  .reactor-hero-socials a,
+  .reactor-hero-actions a::before,
+  .reactor-hero-actions a::after,
+  .reactor-hero-socials a::before,
+  .reactor-hero-socials a::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   REACTOR – SCROLL INDICATOR
+========================================= */
+
+.reactor-scroll-wrapper {
+  animation: reactorScrollArrival
+    1.2s 2s both;
+}
+
+.reactor-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  color: #d8b4fe;
+  text-decoration: none;
+
+  transition: filter 0.3s ease;
+}
+
+.reactor-scroll:hover {
+  filter: brightness(1.5);
+}
+
+/* TEKSTI */
+
+.reactor-scroll-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  text-shadow: 0 0 12px #9333ea;
+
+  animation: reactorScrollText
+    3s ease-in-out infinite;
+}
+
+/* HIIRISYMBOLI */
+
+.reactor-scroll-mouse {
+  position: relative;
+
+  display: block;
+
+  width: 25px;
+  height: 40px;
+
+  border: 1px solid #c084fc;
+  border-radius: 18px;
+
+  background: rgba(147, 51, 234, 0.08);
+
+  box-shadow:
+    0 0 12px rgba(168, 85, 247, 0.5),
+    inset 0 0 10px rgba(168, 85, 247, 0.15);
+
+  animation: reactorMouseGlow
+    2.5s ease-in-out infinite;
+}
+
+/* LIIKKUVA VALO HIIRISYMBOLISSA */
+
+.reactor-scroll-wheel {
+  position: absolute;
+
+  top: 7px;
+  left: 50%;
+
+  width: 4px;
+  height: 9px;
+
+  border-radius: 10px;
+
+  background: #f3e8ff;
+
+  box-shadow:
+    0 0 8px #ffffff,
+    0 0 15px #a855f7;
+
+  animation: reactorWheelMove
+    1.8s ease-in-out infinite;
+}
+
+/* KAKSOISNUOLET */
+
+.reactor-scroll-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  margin-top: -5px;
+}
+
+.reactor-scroll-arrows span {
+  display: block;
+
+  width: 11px;
+  height: 11px;
+
+  border-right: 2px solid #c084fc;
+  border-bottom: 2px solid #c084fc;
+
+  transform: rotate(45deg);
+
+  animation: reactorArrowPulse
+    1.8s ease-in-out infinite;
+}
+
+.reactor-scroll-arrows span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+/* =========================================
+   ANIMAATIOT
+========================================= */
+
+@keyframes reactorScrollArrival {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reactorScrollText {
+  0%, 100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reactorMouseGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(168, 85, 247, 0.35);
+  }
+
+  50% {
+    box-shadow:
+      0 0 22px rgba(168, 85, 247, 0.8);
+  }
+}
+
+@keyframes reactorWheelMove {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 17px);
+  }
+}
+
+@keyframes reactorArrowPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(-3px) rotate(45deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(3px) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-scroll-wrapper,
+  .reactor-scroll-label,
+  .reactor-scroll-mouse,
+  .reactor-scroll-wheel,
+  .reactor-scroll-arrows span {
+    animation: none !important;
+  }
+
+  .reactor-scroll-wheel {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   REACTOR SOCIAL 2.0
+========================================= */
+
+.reactor-hero-socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.reactor-hero-socials a {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 130px;
+  min-height: 52px;
+  padding: 12px 20px;
+
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--social-energy) 15%,
+      #08050d
+    ),
+    #08050d
+  );
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    filter 0.35s ease;
+
+  animation: reactorSocialLaunch
+    0.8s backwards;
+}
+
+/* PALVELUIDEN VÄRIT */
+
+.reactor-hero-socials a:nth-child(1) {
+  --social-energy: #9146ff;
+  --social-icon: "\f1e8";
+  animation-delay: 0.8s;
+}
+
+.reactor-hero-socials a:nth-child(2) {
+  --social-energy: #ff0033;
+  --social-icon: "\f167";
+  animation-delay: 1s;
+}
+
+.reactor-hero-socials a:nth-child(3) {
+  --social-energy: #e1306c;
+  --social-icon: "\f16d";
+  animation-delay: 1.2s;
+}
+
+.reactor-hero-socials a:nth-child(4) {
+  --social-energy: #5865f2;
+  --social-icon: "\f392";
+  animation-delay: 1.4s;
+}
+
+.reactor-hero-socials a:nth-child(5) {
+  --social-energy: #d946ef;
+  --social-icon: "\f07a";
+  animation-delay: 1.6s;
+}
+
+/* PALVELUIDEN LOGOT */
+
+.reactor-hero-socials a::before {
+  content: var(--social-icon);
+
+  position: relative;
+  inset: auto;
+
+  display: inline-block;
+
+  width: auto;
+  height: auto;
+
+  font-family: "Font Awesome 6 Brands";
+  font-size: 21px;
+  font-weight: 400;
+
+  color: var(--social-energy);
+
+  background: none;
+  box-shadow: none;
+
+  text-shadow:
+    0 0 8px var(--social-energy),
+    0 0 18px var(--social-energy);
+
+  animation: reactorSocialIcon
+    3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+.reactor-hero-socials a:nth-child(5)::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+}
+
+/* LIIKKUVA VALO ALAREUNASSA */
+
+.reactor-hero-socials a::after {
+  content: "";
+
+  position: absolute;
+
+  top: auto;
+  bottom: 0;
+  right: auto;
+  left: 0;
+
+  width: 40%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--social-energy),
+    #ffffff,
+    transparent
+  );
+
+  box-shadow:
+    0 0 10px var(--social-energy);
+
+  animation: reactorSocialRail
+    2.8s linear infinite;
+
+  pointer-events: none;
+}
+
+/* HOVER – ENERGIA AKTIVOITUU */
+
+.reactor-hero-socials a:hover {
+  transform: translateY(-7px) scale(1.07);
+
+  background: radial-gradient(
+    ellipse at bottom,
+    color-mix(
+      in srgb,
+      var(--social-energy) 45%,
+      #08050d
+    ),
+    #08050d 90%
+  );
+
+  filter: brightness(1.2);
+}
+
+.reactor-hero-socials a:hover::before {
+  animation: reactorIconActivate
+    0.65s ease-in-out;
+}
+
+.reactor-hero-socials a:hover::after {
+  animation-duration: 0.7s;
+}
+
+/* =========================================
+   ANIMAATIOT
+========================================= */
+
+@keyframes reactorSocialLaunch {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.75);
+    filter: blur(6px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+}
+
+@keyframes reactorSocialIcon {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+@keyframes reactorSocialRail {
+  from {
+    left: -40%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes reactorIconActivate {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.35) rotate(-12deg);
+  }
+
+  70% {
+    transform: scale(1.15) rotate(8deg);
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-hero-socials {
+    gap: 8px;
+  }
+
+  .reactor-hero-socials a {
+    min-width: 95px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .reactor-hero-socials a::before {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-hero-socials a,
+  .reactor-hero-socials a::before,
+  .reactor-hero-socials a::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   REACTOR SOCIAL 2.1 – SMOOTH PERFORMANCE
+========================================= */
+
+/* OIKEAT SVG-KUVAKKEET */
+
+.reactor-hero-socials a:nth-child(1) {
+  --reactor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M4 0 0 4v16h6v4l4-4h4L24 10V0H4zm18 9-4 4h-4l-4 4v-4H6V2h16v7zM12 4h2v6h-2zm6 0h2v6h-2z'/%3E%3C/svg%3E");
+}
+
+.reactor-hero-socials a:nth-child(2) {
+  --reactor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6z'/%3E%3C/svg%3E");
+}
+
+.reactor-hero-socials a:nth-child(3) {
+  --reactor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='2' y='2' width='20' height='20' rx='6'/%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='18' cy='6' r='1' fill='black'/%3E%3C/svg%3E");
+}
+
+.reactor-hero-socials a:nth-child(4) {
+  --reactor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M20.3 4.4a19 19 0 0 0-4.7-1.5l-.6 1.2a17 17 0 0 0-6 0l-.6-1.2a19 19 0 0 0-4.7 1.5C.7 8.8-.1 13.1.3 17.3a19 19 0 0 0 5.8 2.9l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a15 15 0 0 0 12.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.8-2.9c.5-4.9-.9-9.2-3.4-12.9zM8.2 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7.6 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z'/%3E%3C/svg%3E");
+}
+
+.reactor-hero-socials a:nth-child(5) {
+  --reactor-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h2l3 12h11l3-9H6'/%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3C/svg%3E");
+}
+
+/* KUVAKKEIDEN ULKOASU */
+
+.reactor-hero-socials a::before {
+  content: "";
+
+  position: relative;
+  inset: auto;
+
+  display: inline-block;
+
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+
+  background: var(--social-energy);
+
+  -webkit-mask: var(--reactor-icon) center / contain no-repeat;
+  mask: var(--reactor-icon) center / contain no-repeat;
+
+  text-shadow: none;
+  box-shadow: none;
+
+  animation: reactorSmoothIcon 3.5s ease-in-out infinite;
+
+  will-change: transform, opacity;
+}
+
+/* SULAVA KUVAKKEIDEN LIIKE */
+
+@keyframes reactorSmoothIcon {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translate3d(0, -3px, 0);
+    opacity: 1;
+  }
+}
+
+/* SULAVA PAINIKKEIDEN ALOITUS */
+
+.reactor-hero-socials a {
+  animation-name: reactorSmoothLaunch;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: backwards;
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+
+@keyframes reactorSmoothLaunch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* PEHMEÄ HOVER */
+
+.reactor-hero-socials a:hover {
+  transform: translate3d(0, -5px, 0) scale(1.04);
+  filter: brightness(1.15);
+}
+
+.reactor-hero-socials a:hover::before {
+  animation-name: reactorSmoothIcon;
+  animation-duration: 3.5s;
+}
+
+/* SULAVA LIIKKUVA NEONREUNA */
+
+.reactor-hero-socials a::after {
+  left: 0;
+  right: auto;
+  width: 40%;
+
+  animation: reactorSmoothRail 3s linear infinite;
+
+  will-change: transform, opacity;
+}
+
+.reactor-hero-socials a:hover::after {
+  animation-duration: 3s;
+}
+
+@keyframes reactorSmoothRail {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(250%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-hero-socials a::before {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* VÄHENNETTY LIIKE */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-hero-socials a,
+  .reactor-hero-socials a::before,
+  .reactor-hero-socials a::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

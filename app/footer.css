@@ -1,0 +1,203 @@
+
+/* =========================================
+   KOPOSQUAD FOOTER – REACTOR SYSTEM
+========================================= */
+
+.reactor-footer {
+  position: relative;
+  isolation: isolate;
+
+  border-top: 1px solid rgba(168, 85, 247, 0.4);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 59px,
+      rgba(168, 85, 247, 0.035) 60px,
+      transparent 61px
+    ),
+    radial-gradient(
+      ellipse at top,
+      #210d32,
+      #09050f 55%,
+      #020202 100%
+    );
+}
+
+/* YLÄREUNAN NEONVALO */
+
+.reactor-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 65%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9333ea,
+    #e9d5ff,
+    #9333ea,
+    transparent
+  );
+
+  box-shadow: 0 0 25px #a855f7;
+  pointer-events: none;
+}
+
+/* KOPOSQUAD-OTSIKKO */
+
+.reactor-footer h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: -2px;
+
+  text-shadow:
+    0 0 25px rgba(168, 85, 247, 0.3);
+}
+
+.reactor-footer h2 span {
+  color: #a855f7;
+
+  text-shadow:
+    0 0 15px #9333ea,
+    0 0 35px rgba(168, 85, 247, 0.6);
+}
+
+/* SOMEPAINIKKEET */
+
+.reactor-footer-socials a {
+  --social-color: #a855f7;
+
+  position: relative;
+  min-width: 145px;
+  padding: 14px 25px;
+
+  border-radius: 0;
+  border: 1px solid var(--social-color);
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--social-color) 20%, #08050e),
+    #0a0710
+  );
+
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+/* SOMEPAINIKKEIDEN VÄRIT */
+
+.reactor-footer-socials a[href*="twitch.tv"] {
+  --social-color: #9146ff;
+}
+
+.reactor-footer-socials a[href*="youtube.com"] {
+  --social-color: #ff3030;
+}
+
+.reactor-footer-socials a[href*="instagram.com"] {
+  --social-color: #ec4899;
+}
+
+.reactor-footer-socials a[href*="discord.gg"] {
+  --social-color: #818cf8;
+}
+
+/* PAINIKKEIDEN NEONVIIVAT */
+
+.reactor-footer-socials a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+
+  width: 40%;
+  height: 2px;
+
+  background: var(--social-color);
+  box-shadow: 0 0 12px var(--social-color);
+}
+
+.reactor-footer-socials a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 10px;
+
+  width: 30%;
+  height: 2px;
+
+  background: var(--social-color);
+  box-shadow: 0 0 12px var(--social-color);
+}
+
+.reactor-footer-socials a:hover {
+  background: color-mix(
+    in srgb,
+    var(--social-color) 35%,
+    #08050e
+  );
+}
+
+.reactor-footer-socials a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px white;
+}
+
+/* FOOTERIN ALALINKIT */
+
+.reactor-footer a[href^="/"] {
+  color: #b6a5c9;
+  font-weight: 600;
+}
+
+.reactor-footer a[href^="/"]:hover {
+  color: #e9d5ff;
+  text-shadow: 0 0 15px #a855f7;
+}
+
+/* COPYRIGHT */
+
+.reactor-footer > p:last-of-type {
+  color: #9582aa;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+/* MOBIILINÄKYMÄ */
+
+@media (max-width: 640px) {
+  .reactor-footer {
+    padding: 45px 16px;
+  }
+
+  .reactor-footer-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .reactor-footer-socials a {
+    min-width: 0;
+    padding: 14px 12px;
+  }
+}

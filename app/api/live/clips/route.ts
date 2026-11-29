@@ -72,6 +72,8 @@ export async function GET(request: NextRequest) {
 const profileUsername =
   request.nextUrl.searchParams.get("user")?.trim().toLowerCase();
 
+const latestMode = !newsMode && !profileMode;
+
     const channels = [
       ...new Set(
         members
@@ -142,13 +144,13 @@ if (profileMode) {
         do {
           const params = new URLSearchParams({
             broadcaster_id: user.id,
-            first: newsMode || profileMode ? "100" : "3",
+            first: "100",
           });
 
-          if (newsMode) {
-            params.set("started_at", sevenDaysAgo.toISOString());
-            params.set("ended_at", now.toISOString());
-          }
+if (newsMode || latestMode) {
+  params.set("started_at", sevenDaysAgo.toISOString());
+  params.set("ended_at", now.toISOString());
+}
 
           if (cursor) {
             params.set("after", cursor);
@@ -182,9 +184,12 @@ if (profileMode) {
             }))
           );
 
-cursor = newsMode || (profileMode && userClips.length < 500)
-  ? clipsData.pagination?.cursor
-  : undefined;
+cursor =
+  newsMode ||
+  latestMode ||
+  (profileMode && userClips.length < 500)
+    ? clipsData.pagination?.cursor
+    : undefined;
 
         } while (cursor);
 
@@ -198,9 +203,9 @@ cursor = newsMode || (profileMode && userClips.length < 500)
       ).values(),
     ];
 
-    if (newsMode) {
-      // UUTISET: uusimmat klipit ensimmäiseksi
-      clips.sort(
+if (newsMode || latestMode) {
+  // Uusimmat klipit ensimmäiseksi
+  clips.sort(
         (a, b) =>
           new Date(b.created_at).getTime() -
           new Date(a.created_at).getTime()
@@ -224,7 +229,7 @@ cursor = newsMode || (profileMode && userClips.length < 500)
 
     return NextResponse.json({
       data: clips,
-mode: profileMode ? "profile" : newsMode ? "news" : "default",
+mode: profileMode ? "profile" : newsMode ? "news" : "latest",
       updatedAt: now.toISOString(),
       partial: failedChannels.length > 0,
       failedChannels,

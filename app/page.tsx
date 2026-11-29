@@ -6,6 +6,18 @@ import MobileHeader from "../components/mobile/MobileHeader";
 import MobileHero from "../components/mobile/MobileHero";
 import ConsentIframe from "../components/ConsentIframe";
 import "./member-cards.css";
+import "./about-animations.css";
+import "./koposquadtv.css";
+import "./live-center.css";
+import "./clips.css";
+import "./about.css";
+import "./roadmap.css";
+import "./creative.css";
+import "./recruitment.css";
+import "./application.css";
+import "./footer.css";
+import "./navigation.css";
+import "./hero.css";
 
 type Stream = {
   user_name: string;
@@ -296,7 +308,9 @@ const getProfileImage = (twitch: string) => {
 useEffect(() => {
   async function fetchClips() {
     try {
-      const response = await fetch("/api/live/clips");
+      const response = await fetch("/api/live/clips", {
+        cache: "no-store",
+      });
 
       if (!response.ok) {
         throw new Error("Klippien hakeminen epäonnistui.");
@@ -304,15 +318,25 @@ useEffect(() => {
 
       const data = await response.json();
 
-      setClips(data.data || []);
-    } catch {
-      setClips([]);
+      const latestClips = [...(data.data || [])].sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() -
+          new Date(a.created_at).getTime()
+      );
+
+      setClips(latestClips);
+    } catch (error) {
+      console.error("Klippien päivitys epäonnistui:", error);
     } finally {
       setClipsLoading(false);
     }
   }
 
   fetchClips();
+
+  const timer = setInterval(fetchClips, 60000);
+
+  return () => clearInterval(timer);
 }, []);
 
 useEffect(() => {
@@ -361,7 +385,7 @@ useEffect(() => {
 <div className="hidden md:block">
 
 {/* UUSI KOPOSQUAD NAV */}
-<nav className="fixed left-0 right-0 top-0 z-[70] border-b border-purple-500/20 bg-black/85 backdrop-blur-xl">
+<nav className="reactor-navigation fixed left-0 right-0 top-0 z-[70] backdrop-blur-xl">
   <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
     {/* VASEN PUOLI */}
@@ -446,7 +470,7 @@ useEffect(() => {
 
 {/* PÄÄVALIKKO */}
 <aside
-  className={`fixed left-0 top-0 z-[90] h-screen w-[88vw] max-w-[410px] border-r border-purple-500/25 bg-[linear-gradient(145deg,rgba(8,5,12,0.995),rgba(18,7,26,0.995))] shadow-[30px_0_100px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-out ${
+  className={`reactor-navigation-menu fixed left-0 top-0 z-[90] h-screen w-[88vw] max-w-[410px] transition-transform duration-500 ease-out ${
     menuOpen ? "translate-x-0" : "-translate-x-full"
   }`}
 >
@@ -484,8 +508,34 @@ useEffect(() => {
       </button>
     </div>
 
-    {/* LINKIT */}
-    <div className="flex-1 overflow-y-auto px-7 py-8">
+{/* REACTOR SYSTEM STATUS */}
+<div className="reactor-menu-status">
+  <div className="reactor-menu-status-top">
+    <span>KS / REACTOR 2.0</span>
+    <span className="reactor-status-dot" />
+  </div>
+
+  <div className="reactor-menu-status-title">
+    SYSTEM ONLINE
+  </div>
+
+  <div className="reactor-status-bars">
+    {Array.from({ length: 24 }).map((_, index) => (
+      <span
+        key={index}
+        style={{ animationDelay: `${index * 0.09}s` }}
+      />
+    ))}
+  </div>
+
+  <div className="reactor-menu-status-bottom">
+    <span>NETWORK</span>
+    <span>ACTIVE</span>
+  </div>
+</div>
+
+{/* LINKIT */}
+<div className="flex-1 overflow-y-auto px-7 py-8">
 
       <div className="mb-7">
         <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-gray-600">
@@ -603,7 +653,7 @@ useEffect(() => {
 
 {/* TOINEN / TARKEMPI VALIKKO */}
 <aside
-  className={`fixed top-0 z-[89] h-screen w-[88vw] max-w-[430px] border-r border-purple-500/20 bg-[linear-gradient(145deg,rgba(14,8,20,0.995),rgba(5,3,8,0.995))] shadow-[30px_0_100px_rgba(0,0,0,0.55)] transition-all duration-500 ease-out
+  className={`reactor-submenu fixed top-0 z-[89] h-screen w-[88vw] max-w-[430px] transition-all duration-500 ease-out
   ${
     menuOpen && activeMenu
       ? "left-[min(410px,88vw)] translate-x-0 opacity-100"
@@ -876,7 +926,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
   ))}
 </div>
   <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 pb-28 pt-20 text-center">
-    <p className="text-sm font-black uppercase tracking-[0.65em] text-purple-300 sm:text-base">
+<p className="reactor-hero-label text-sm font-black uppercase tracking-[0.65em] text-purple-300 sm:text-base">
       STREAM TEAM
     </p>
 
@@ -897,8 +947,8 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
         : "Finland's growing community for streamers and content creators."}
     </p>
 
-    {/* PÄÄPAINIKKEET */}
-    <div className="mt-10 flex flex-wrap justify-center gap-4">
+{/* PÄÄPAINIKKEET */}
+    <div className="reactor-hero-actions mt-10 flex flex-wrap justify-center gap-4">
       <a
         href="#rekry"
         className="group relative inline-flex min-w-[300px] items-center justify-center overflow-hidden rounded-2xl border border-fuchsia-400/60 bg-gradient-to-r from-purple-600 via-purple-500 to-fuchsia-600 px-9 py-4 text-lg font-black shadow-[0_0_38px_rgba(168,85,247,0.42)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_58px_rgba(217,70,239,0.55)]"
@@ -921,7 +971,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
     </div>
 
 {/* SOMEPAINIKKEET */}
-<div className="mt-8 flex flex-wrap justify-center gap-3">
+<div className="reactor-hero-socials mt-8 flex flex-wrap justify-center gap-3">
   <a
     href="https://www.twitch.tv/kopostream"
     target="_blank"
@@ -970,29 +1020,37 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
 
 
 
-  {/* VIERITÄ ALAS */}
-  <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2">
-    <a
-      href="#mika"
-      className="arrow-float flex flex-col items-center text-white/65 transition hover:text-purple-300"
-    >
-      <span className="mb-2 text-[10px] font-bold uppercase tracking-[0.45em] sm:text-xs">
-        {language === "fi" ? "Vieritä alas" : "Scroll down"}
-      </span>
+{/* VIERITÄ ALAS – REACTOR */}
+<div className="reactor-scroll-wrapper absolute bottom-6 left-1/2 z-20 -translate-x-1/2">
+  <a href="#mika" className="reactor-scroll">
 
-      <span className="text-3xl">↓</span>
-    </a>
-  </div>
+    <span className="reactor-scroll-label">
+      {language === "fi"
+        ? "Tutustu Koposquadiin"
+        : "Explore Koposquad"}
+    </span>
+
+    <span className="reactor-scroll-mouse" aria-hidden="true">
+      <span className="reactor-scroll-wheel" />
+    </span>
+
+    <span className="reactor-scroll-arrows" aria-hidden="true">
+      <span />
+      <span />
+    </span>
+
+  </a>
+</div>
 </section>
 
 </div>
 
       {/* MIKÄ ON KOPOSQUAD */}
 
-      <section
-        id="mika"
-        className="relative overflow-hidden border-t border-purple-500/10 bg-[linear-gradient(to_bottom,#020202,#08030d,#020202)] px-6 py-24"
-      >
+<section
+  id="mika"
+  className="reactor-about relative overflow-hidden px-6 py-24"
+>
         <div className="ambient-glow absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-purple-700/20 blur-[250px]" />
         <div className="pointer-events-none absolute -left-52 top-0 h-[700px] w-[700px] rounded-full bg-fuchsia-600/10 blur-[220px]" />
         <div className="pointer-events-none absolute -right-56 bottom-0 h-[650px] w-[650px] rounded-full bg-blue-600/10 blur-[220px]" />
@@ -1027,7 +1085,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
     : "A community for streamers and content creators where everyone can grow"}
 </p>
 
-          <div className="polished-card relative mt-12 overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-br from-zinc-900/95 via-zinc-950/95 to-purple-950/30 p-10 shadow-[0_0_50px_rgba(168,85,247,0.18)] backdrop-blur-xl transition duration-500 hover:border-purple-400/50 hover:shadow-[0_0_65px_rgba(168,85,247,0.24)]">
+<div className="reactor-about-main relative mt-12 overflow-hidden p-10">
 <p className="text-center text-xl leading-relaxed text-gray-300">
   {language === "fi" ? (
     <>
@@ -1059,7 +1117,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
           </div>
 
           <div className="mt-12 grid gap-8 md:grid-cols-3">
-            <div className="group polished-card relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-zinc-900 via-zinc-950 to-purple-950/30 p-8 shadow-[0_18px_50px_rgba(0,0,0,0.38)] transition-all duration-500 hover:-translate-y-2 hover:border-purple-400/70 hover:shadow-[0_0_55px_rgba(168,85,247,0.28)]">
+<div className="group reactor-about-card relative overflow-hidden p-8">
               <div className="absolute inset-0 bg-purple-600 opacity-10 blur-3xl" />
 
               <div className="relative z-10">
@@ -1075,7 +1133,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
               </div>
             </div>
 
-            <div className="group polished-card relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-zinc-900 via-zinc-950 to-purple-950/30 p-8 shadow-[0_18px_50px_rgba(0,0,0,0.38)] transition-all duration-500 hover:-translate-y-2 hover:border-purple-400/70 hover:shadow-[0_0_55px_rgba(168,85,247,0.28)]">
+<div className="group reactor-about-card relative overflow-hidden p-8">
               <div className="absolute inset-0 bg-purple-600 opacity-10 blur-3xl" />
 
               <div className="relative z-10">
@@ -1091,7 +1149,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
               </div>
             </div>
 
-            <div className="group polished-card relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-zinc-900 via-zinc-950 to-purple-950/30 p-8 shadow-[0_18px_50px_rgba(0,0,0,0.38)] transition-all duration-500 hover:-translate-y-2 hover:border-purple-400/70 hover:shadow-[0_0_55px_rgba(168,85,247,0.28)]">
+<div className="group reactor-about-card relative overflow-hidden p-8">
               <div className="absolute inset-0 bg-purple-600 opacity-10 blur-3xl" />
 
               <div className="relative z-10">
@@ -1115,7 +1173,9 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
 
 <section
   id="koposquadtv"
-  className="relative overflow-hidden border-b border-t border-purple-500/15 bg-[linear-gradient(to_bottom,#020202,#0b0311,#020202)] px-4 py-24 sm:px-6"
+className={`reactor-tv relative overflow-hidden px-4 py-24 sm:px-6 ${
+  koposquadTvStream ? "reactor-tv-live" : ""
+}`}
 >
   {/* TAUSTAVALOT */}
 
@@ -1181,7 +1241,7 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
     ) : koposquadTvStream ? (
       /* LIVE-TILA */
 
-      <div className="mt-14 overflow-hidden rounded-[32px] border border-red-500/35 bg-white/[0.05] shadow-[0_0_60px_rgba(239,68,68,0.12),0_30px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+      <div className="reactor-tv-panel mt-14 overflow-hidden">
         {/* LIVE-YLÄPALKKI */}
 
         <div className="flex flex-col gap-5 border-b border-white/10 bg-gradient-to-r from-red-950/70 via-zinc-950 to-purple-950/80 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
@@ -1280,8 +1340,8 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
     ) : (
       /* OFFLINE-TILA */
 
-<div className="koposquadtv-reveal relative mt-14 overflow-hidden rounded-[32px] border border-purple-500/30 bg-gradient-to-br from-zinc-950/95 via-purple-950/35 to-zinc-950/95 shadow-[0_0_70px_rgba(126,34,206,0.18),0_30px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[170px]" />
+<div className="reactor-tv-panel koposquadtv-reveal relative mt-14 overflow-hidden">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[170px]" />
 
         <div className="relative z-10 grid items-center gap-10 px-6 py-12 md:px-10 lg:grid-cols-[280px_1fr] lg:px-14 lg:py-16">
           {/* KANAVAN KUVA */}
@@ -1425,10 +1485,11 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
 
       {/* LIVE CENTER */}
 
-      <section
-        id="live"
-        className="relative overflow-hidden border-t border-purple-500/10 bg-[linear-gradient(to_bottom,#020202,#08030d,#020202)] px-6 py-24"
-      >
+<section
+  id="live"
+  className="reactor-live-center relative overflow-hidden px-6 py-24"
+>
+      
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[820px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-700/22 blur-[270px]" />
         <div className="pointer-events-none absolute -left-20 top-0 h-[500px] w-[500px] rounded-full bg-fuchsia-600/10 blur-[180px]" />
         <div className="pointer-events-none absolute -right-20 bottom-0 h-[560px] w-[560px] rounded-full bg-blue-600/10 blur-[220px]" />
@@ -1505,11 +1566,9 @@ className="hero-slow-zoom pointer-events-none absolute inset-0 h-full w-full sel
               return (
                 <div
                   key={member.name}
-className={`group relative min-h-[165px] overflow-hidden rounded-[22px] border p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${
-                    stream
-? "border-red-500/45 bg-[radial-gradient(circle_at_20%_0%,rgba(239,68,68,0.18),transparent_45%),linear-gradient(180deg,rgba(35,15,20,0.96),rgba(18,12,20,0.98))] shadow-[0_18px_55px_rgba(239,68,68,0.12)] hover:border-red-400/80 hover:shadow-[0_22px_70px_rgba(239,68,68,0.22)]"
-: "border-purple-500/20 bg-[radial-gradient(circle_at_20%_0%,rgba(168,85,247,0.16),transparent_45%),linear-gradient(180deg,rgba(28,20,34,0.96),rgba(16,12,20,0.98))] shadow-[0_18px_55px_rgba(0,0,0,0.40)] hover:border-purple-400/60 hover:shadow-[0_22px_70px_rgba(168,85,247,0.18)]"
-                  }`}
+className={`group reactor-live-card ${
+  stream ? "is-live" : ""
+}`}
                 >
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-purple-500/10 opacity-50" />
 
@@ -1612,7 +1671,7 @@ className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-black transition hover
 
           <div className="mt-16">
             {streams.length > 0 ? (
-              <div className="overflow-hidden rounded-[32px] border border-purple-500/30 bg-white/[0.05] shadow-[0_30px_100px_rgba(168,85,247,0.2)] backdrop-blur-xl">
+              <div className="reactor-live-panel">
                 <div className="flex flex-col gap-4 border-b border-white/10 bg-gradient-to-r from-purple-950/80 via-zinc-950 to-red-950/60 p-6 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center gap-4">
                     <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/10">
@@ -1682,7 +1741,7 @@ src={`https://www.twitch.tv/embed/${streams[0].user_login}/chat?parent=${window.
                 </div>
               </div>
             ) : (
-              <div className="relative overflow-hidden rounded-[32px] border border-purple-500/25 bg-gradient-to-br from-zinc-950/95 via-purple-950/25 to-zinc-950/95 px-8 py-20 text-center shadow-[0_0_60px_rgba(126,34,206,0.16),0_30px_100px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+              <div className="reactor-live-offline relative overflow-hidden px-8 py-20 text-center">
                 <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[130px]" />
 
                 <div className="relative z-10">
@@ -2165,9 +2224,9 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
 
           {/* LIITY MUKAAN -BANNERI */}
 
-          <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-purple-500/40 bg-gradient-to-r from-purple-950/50 via-zinc-950 to-purple-950/40 px-6 py-6 shadow-[0_0_45px_rgba(168,85,247,0.14)] md:flex-row md:items-center md:justify-between">
+<div className="reactor-join-banner mt-10 flex flex-col gap-6 border border-purple-500/40 bg-gradient-to-r from-purple-950/50 via-zinc-950 to-purple-950/40 px-6 py-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-purple-500/40 bg-purple-500/10 text-4xl font-black text-purple-400">
+              <div className="reactor-join-icon flex h-16 w-16 shrink-0 items-center justify-center text-4xl font-black text-purple-400">
                 +
               </div>
 
@@ -2240,8 +2299,8 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
 
       <p className="mx-auto mt-4 max-w-2xl text-base text-gray-400 md:text-lg">
         {language === "fi"
-          ? "Katso tiimin parhaat Twitch-klipit yhdestä paikasta."
-          : "Watch the best Twitch clips from the team in one place."}
+? "Tiimin uusimmat Twitch-klipit viimeisen seitsemän päivän ajalta. Päivittyy automaattisesti."
+: "The latest Twitch clips from the team over the past seven days. Updated automatically."}
       </p>
     </div>
 
@@ -2261,15 +2320,20 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
         (showAllClips ? clips : clips.slice(0, 15)).map((clip, index) => (
           <article
             key={`${clip.id || "clip"}-${index}`}
-            className="group overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-950/25 via-zinc-900 to-blue-950/10 shadow-[0_0_20px_rgba(168,85,247,0.10)] transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.20)]"
-          >
+className="group reactor-clip-card"
+>
             <a
               href={clip.url}
               target="_blank"
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="relative aspect-video overflow-hidden bg-black">
+              <div className="reactor-clip-thumbnail relative aspect-video overflow-hidden bg-black">
+  {Date.now() - new Date(clip.created_at).getTime() < 86400000 && (
+    <span className="reactor-clip-new">
+      {language === "fi" ? "UUSI" : "NEW"}
+    </span>
+  )}
                 <img
                   src={clip.thumbnail_url}
                   alt={clip.title}
@@ -2293,10 +2357,19 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
                 {clip.broadcaster_name}
               </p>
 
-              <p className="mt-2 text-xs text-gray-400">
-                {clip.view_count}{" "}
-                {language === "fi" ? "katselukertaa" : "views"}
-              </p>
+<div className="reactor-clip-stats">
+  <span>
+    {clip.view_count}{" "}
+    {language === "fi" ? "katselukertaa" : "views"}
+  </span>
+
+  <span>
+    {new Date(clip.created_at).toLocaleDateString(
+      language === "fi" ? "fi-FI" : "en-GB",
+      { timeZone: "Europe/Helsinki" }
+    )}
+  </span>
+</div>
 
               <a
                 href={clip.url}
@@ -2336,7 +2409,7 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
 
 {/* KOPOSQUAD CREATIVE */}
 
-<section className="relative overflow-hidden border-y border-purple-500/15 bg-[linear-gradient(180deg,#020202_0%,#100018_45%,#050008_100%)] px-6 py-24">
+<section className="reactor-creative relative overflow-hidden px-6 py-24">
   {/* TAUSTAN VÄRIT */}
   <div className="pointer-events-none absolute inset-0 overflow-hidden">
     <div className="absolute left-1/2 top-1/2 h-[760px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-700/25 blur-[240px]" />
@@ -2394,7 +2467,7 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
     </div>
 
     {/* PÄÄKORTTI */}
-    <div className="group relative overflow-hidden rounded-[34px] border border-purple-400/35 bg-[linear-gradient(135deg,rgba(88,28,135,0.48)_0%,rgba(24,10,35,0.97)_38%,rgba(5,5,7,0.98)_72%,rgba(64,8,90,0.55)_100%)] shadow-[0_0_90px_rgba(147,51,234,0.22),0_35px_100px_rgba(0,0,0,0.55)]">
+    <div className="group reactor-creative-panel relative overflow-hidden">
 
       {/* KORTIN SISÄHEHKUT */}
       <div className="pointer-events-none absolute -left-24 top-[-80px] h-[420px] w-[420px] rounded-full bg-fuchsia-500/18 blur-[130px]" />
@@ -2450,8 +2523,8 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
           </p>
 
           {/* OMINAISUUSKORTIT */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="relative overflow-hidden rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] p-4 backdrop-blur-xl">
+          <div className="reactor-creative-features mt-8 grid gap-3 sm:grid-cols-3">
+            <div className="reactor-creative-feature relative overflow-hidden p-4">
               <img
                 src="/images/ks-logo.png.png"
                 alt=""
@@ -2653,7 +2726,7 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
 
 <section
   id="roadmap"
-  className="relative overflow-hidden bg-black px-6 py-24"
+  className="reactor-roadmap relative overflow-hidden px-6 py-24"
 >
   {/* TAUSTAN KS-LOGO */}
   <img
@@ -2753,6 +2826,15 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
           status: "completed",
         },
         {
+  fiTitle: "Jäsenten omat KOPOSQUAD-paidat",
+  enTitle: "Personal KOPOSQUAD shirts",
+  fiDescription:
+    "KOPOSQUADin jäsenille on saatavilla omat henkilökohtaiset tiimipaidat heidän nimimerkeillään.",
+  enDescription:
+    "KOPOSQUAD members have access to personalized team shirts featuring their creator names.",
+  status: "completed",
+},
+        {
           fiTitle: "Ensimmäinen yhteistyökumppani",
           enTitle: "First collaboration partner",
           fiDescription:
@@ -2788,15 +2870,6 @@ className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-h
           enDescription:
             "The first community meetup will give members a chance to meet in person.",
 status: "future",
-        },
-        {
-          fiTitle: "Jäsenten omat KOPOSQUAD-paidat",
-          enTitle: "Personal KOPOSQUAD shirts",
-          fiDescription:
-            "Aktiivisille jäsenille tehdään tulevaisuudessa omat paidat heidän nimimerkeillään.",
-          enDescription:
-            "Active members will receive personal shirts featuring their creator names.",
-          status: "future",
         },
 {
   fiTitle: "KOPOSQUAD Giveaway",
@@ -2839,16 +2912,16 @@ status: "future",
                   : "Future";
 
         return (
-          <article
-            key={goal.fiTitle}
-            className={`group relative overflow-hidden rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 ${
-              completed
-                ? "border-green-500/30 bg-green-500/[0.06] hover:border-green-400/50"
-                : progress
-                  ? "border-purple-500/30 bg-purple-500/[0.06] hover:border-purple-400/50"
-                  : "border-white/10 bg-white/[0.035] hover:border-purple-500/35 hover:bg-purple-500/[0.05]"
-            }`}
-          >
+<article
+  key={goal.fiTitle}
+  className={`group reactor-goal-card relative overflow-hidden p-6 ${
+    completed
+      ? "reactor-goal-completed"
+      : progress
+        ? "reactor-goal-progress"
+        : "reactor-goal-future"
+  }`}
+>
             <div className="flex items-start gap-5">
               {/* NUMERO TAI VALMIS-MERKKI */}
               <div
@@ -2918,7 +2991,7 @@ status: "future",
 
 <section
   id="rekry"
-  className="relative overflow-hidden border-t border-purple-500/10 bg-zinc-950 px-6 py-24"
+  className="reactor-recruitment relative overflow-hidden px-6 py-24"
 >
   {/* REKRYTOINNIN TAUSTAVALOT */}
   <div className="pointer-events-none absolute left-1/2 top-0 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-purple-700/20 blur-[250px]" />
@@ -2992,8 +3065,8 @@ status: "future",
       ].map((item) => (
         <div
           key={item.title}
-className="group relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-zinc-900 via-zinc-950 to-purple-950/30 p-8 shadow-[0_18px_50px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-2 hover:border-purple-400/70 hover:shadow-[0_0_40px_rgba(168,85,247,0.20)]"
-        >
+className="group reactor-recruit-card relative overflow-hidden p-8"
+>
           <h3 className="text-3xl font-bold text-purple-400">
             {item.title}
           </h3>
@@ -3004,7 +3077,7 @@ className="group relative overflow-hidden rounded-3xl border border-purple-500/2
         </div>
       ))}
 
-<div className="group relative overflow-hidden rounded-3xl border border-fuchsia-400/40 bg-gradient-to-br from-purple-700 via-purple-800 to-fuchsia-800 p-8 shadow-[0_0_45px_rgba(168,85,247,0.35)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_55px_rgba(217,70,239,0.45)]">
+<div className="group reactor-recruit-card reactor-recruit-special relative overflow-hidden p-8">
         <h3 className="text-3xl font-black">
           {language === "fi" ? "Sinä?" : "You?"}
         </h3>
@@ -3017,7 +3090,7 @@ className="group relative overflow-hidden rounded-3xl border border-purple-500/2
       </div>
     </div>
 
-    <div className="mt-14 rounded-3xl border border-purple-500/30 bg-zinc-900 p-10 text-center">
+    <div className="reactor-recruit-cta relative mt-14 overflow-hidden p-10 text-center">
       <h3 className="text-4xl font-black">
         {language === "fi"
           ? "Seuraajamäärällä ei ole väliä."
@@ -3065,7 +3138,7 @@ className="group relative overflow-hidden rounded-3xl border border-purple-500/2
   </div>
 
   {/* LOMAKE KESKELLÄ */}
-  <div className="relative z-10 mx-auto max-w-4xl rounded-3xl border border-purple-500/35 bg-gradient-to-br from-zinc-900/95 via-zinc-950/95 to-purple-950/35 p-10 shadow-[0_0_60px_rgba(126,34,206,0.18)] backdrop-blur-xl">
+<div className="reactor-application-panel relative z-10 mx-auto max-w-4xl p-10">
     <h2 className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-5xl font-black text-transparent">
       {language === "fi" ? "LIITY KOPOSQUADIIN" : "JOIN KOPOSQUAD"}
     </h2>
@@ -3077,7 +3150,7 @@ className="group relative overflow-hidden rounded-3xl border border-purple-500/2
     </p>
 
     <form onSubmit={handleApplicationSubmit}>
-      <div className="mt-6 rounded-2xl border border-purple-500/30 bg-purple-500/10 p-5">
+      <div className="reactor-application-info relative mt-6 p-5">
   <h3 className="text-lg font-bold text-purple-300">
     {language === "fi"
       ? "Kerro meille hieman enemmän itsestäsi!"
@@ -3224,7 +3297,7 @@ placeholder={
 
 {/* FOOTER */}
 
-<footer className="relative overflow-hidden border-t border-purple-500/20 bg-zinc-950 py-12 text-center">
+<footer className="reactor-footer relative overflow-hidden px-4 py-16 text-center">
   <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-700/10 blur-[150px]" />
 
   <img
@@ -3244,7 +3317,7 @@ placeholder={
       : "Finland's growing team of streamers and content creators"}
   </p>
 
-  <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-5">
+<div className="reactor-footer-socials relative z-10 mt-8 flex flex-wrap justify-center gap-5">
     <a
       href="https://www.twitch.tv/kopostream"
       target="_blank"
@@ -3332,7 +3405,7 @@ placeholder={
 
 {searchOpen && (
   <div className="fixed inset-0 z-[120] flex items-start justify-center bg-black/70 px-5 pt-28 backdrop-blur-md">
-    <div className="relative w-full max-w-2xl overflow-hidden rounded-[26px] border border-purple-500/30 bg-[linear-gradient(145deg,rgba(10,5,15,0.98),rgba(20,8,30,0.98))] p-6 shadow-[0_0_70px_rgba(126,34,206,0.24)]">
+<div className="reactor-search-panel relative w-full max-w-2xl overflow-hidden p-6">
       <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-purple-600/15 blur-[80px]" />
 
       <div className="relative z-10">

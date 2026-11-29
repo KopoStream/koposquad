@@ -1,0 +1,283 @@
+
+/* =========================================
+   KOPOSQUAD APPLICATION – REACTOR SYSTEM
+========================================= */
+
+/* OSION TAUSTA */
+
+#liity {
+  isolation: isolate;
+  scroll-margin-top: 80px;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 59px,
+      rgba(168, 85, 247, 0.035) 60px,
+      transparent 61px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #200c30,
+      #08040e 65%,
+      #020202
+    );
+}
+
+/* LOMAKKEEN PÄÄPANEELI */
+
+.reactor-application-panel {
+  position: relative;
+  isolation: isolate;
+
+  border: 1px solid rgba(168, 85, 247, 0.5);
+
+  background: linear-gradient(
+    135deg,
+    #21112f,
+    #0b0711 50%,
+    #1c0b29
+  );
+
+  clip-path: polygon(
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%,
+    0 24px
+  );
+}
+
+/* PÄÄPANEELIN NEONREUNAT */
+
+.reactor-application-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 45%;
+  height: 2px;
+
+  background: #c084fc;
+  box-shadow: 0 0 20px #a855f7;
+  pointer-events: none;
+}
+
+.reactor-application-panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 24px;
+  width: 40%;
+  height: 2px;
+
+  background: #a855f7;
+  box-shadow: 0 0 20px #a855f7;
+  pointer-events: none;
+}
+
+/* HAKEMUKSEN OTSIKKO */
+
+.reactor-application-panel h2 {
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* HAKEMUKSEN OHJEPANEELI */
+
+.reactor-application-info {
+  border: 1px solid rgba(168, 85, 247, 0.35);
+
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.15),
+    rgba(15, 8, 23, 0.9)
+  );
+
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.reactor-application-info::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 35%;
+  height: 2px;
+
+  background: #c084fc;
+  box-shadow: 0 0 15px #a855f7;
+  pointer-events: none;
+}
+
+/* SYÖTTÖKENTÄT */
+
+.reactor-application-panel input,
+.reactor-application-panel textarea {
+  border-radius: 0;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+
+  background: linear-gradient(
+    135deg,
+    #100a19,
+    #08060d
+  );
+
+  color: #ffffff;
+  font-size: 15px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.reactor-application-panel input::placeholder,
+.reactor-application-panel textarea::placeholder {
+  color: #a49aad;
+}
+
+.reactor-application-panel input:hover,
+.reactor-application-panel textarea:hover {
+  border-color: #a855f7;
+}
+
+.reactor-application-panel input:focus,
+.reactor-application-panel textarea:focus {
+  border-color: #c084fc;
+
+  background: #170d23;
+
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, 0.25),
+    inset 0 0 12px rgba(168, 85, 247, 0.06);
+}
+
+/* ESITTELYKENTTÄ */
+
+.reactor-application-panel textarea {
+  min-height: 190px;
+  resize: vertical;
+}
+
+/* HAKEMUKSEN LÄHETYSPAINIKE */
+
+.reactor-application-panel button[type="submit"] {
+  position: relative;
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid #c084fc;
+  padding: 18px 28px;
+
+  background: linear-gradient(
+    110deg,
+    #581c87,
+    #9333ea,
+    #a21caf
+  );
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.reactor-application-panel button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(
+    110deg,
+    #7e22ce,
+    #a855f7,
+    #c026d3
+  );
+
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.5);
+}
+
+.reactor-application-panel button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* DISCORD-PANEELI */
+
+.reactor-application-panel div:has(> a[href*="discord"]) {
+  border-radius: 0;
+  border-color: rgba(99, 102, 241, 0.5);
+
+  background: linear-gradient(
+    135deg,
+    #15122e,
+    #170b29
+  );
+}
+
+/* DISCORD-PAINIKE */
+
+.reactor-application-panel a[href*="discord"] {
+  border-radius: 0;
+  border: 1px solid #818cf8;
+  background: linear-gradient(
+    110deg,
+    #3730a3,
+    #5865f2
+  );
+
+  transition: box-shadow 0.3s ease;
+}
+
+.reactor-application-panel a[href*="discord"]:hover {
+  box-shadow: 0 0 25px rgba(88, 101, 242, 0.5);
+}
+
+/* NÄPPÄIMISTÖLLÄ KÄYTTÄMINEN */
+
+.reactor-application-panel button:focus-visible,
+.reactor-application-panel a:focus-visible {
+  outline: 2px solid #e9d5ff;
+  outline-offset: 3px;
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  #liity {
+    padding: 70px 16px;
+  }
+
+  .reactor-application-panel {
+    padding: 24px 18px;
+  }
+
+  .reactor-application-panel h2 {
+    font-size: 30px;
+  }
+
+  .reactor-application-panel input,
+  .reactor-application-panel textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-application-panel input,
+  .reactor-application-panel textarea,
+  .reactor-application-panel button,
+  .reactor-application-panel a {
+    transition: none;
+  }
+}

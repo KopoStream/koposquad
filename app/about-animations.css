@@ -1,0 +1,157 @@
+/* ========================================
+   KOPOSQUAD REACTOR – ABOUT ANIMATIONS
+======================================== */
+
+/* PEHMEÄ ILMESTYMINEN */
+
+@keyframes ksAboutReveal {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* LIIKKUVA NEONREUNA */
+
+@keyframes ksAboutEnergy {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* NUMEROIDEN ENERGIA */
+
+@keyframes ksAboutNumber {
+  0%, 100% {
+    opacity: 0.75;
+    text-shadow: 0 0 8px #a855f7;
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 18px #c084fc;
+  }
+}
+
+/* KORTTIEN NEONREUNAT */
+
+#mika .reactor-about-main::before,
+#mika .reactor-about-main::after,
+#mika .reactor-about-card::before,
+#mika .reactor-about-card::after {
+  background: linear-gradient(
+    90deg,
+    #581c87,
+    #a855f7,
+    #f3d5ff,
+    #a855f7,
+    #581c87
+  );
+
+  background-size: 200% 100%;
+  animation: ksAboutEnergy 4s linear infinite;
+}
+
+/* KORTTIEN HOVER */
+
+#mika .reactor-about-card {
+  transition:
+    transform 0.4s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+@media (hover: hover) {
+  #mika .reactor-about-card:hover {
+    transform: translateY(-7px);
+    border-color: #c084fc;
+  }
+
+  #mika .reactor-about-card:hover h3 {
+    color: #e9d5ff;
+    text-shadow: 0 0 22px #a855f7;
+  }
+}
+
+/* KORTTIEN SISÄINEN ENERGIA */
+
+#mika .reactor-about-card > .absolute {
+  transition: opacity 0.5s ease;
+}
+
+#mika .reactor-about-card:hover > .absolute {
+  opacity: 0.3;
+}
+
+#mika .reactor-about-card h3 {
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+/* NUMEROIDEN ANIMAATIO */
+
+#mika .reactor-about-card > div.relative::before {
+  animation: ksAboutNumber 3s ease-in-out infinite;
+}
+
+/* VIERITYSANIMAATIOT */
+
+@supports (animation-timeline: view()) {
+
+  #mika h2,
+  #mika h2 + p,
+  #mika .reactor-about-main,
+  #mika .reactor-about-card {
+    animation: ksAboutReveal 1s ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 65%;
+  }
+
+  #mika .reactor-about-card:nth-child(1) {
+    animation-range: entry 0% entry 45%;
+  }
+
+  #mika .reactor-about-card:nth-child(2) {
+    animation-range: entry 10% entry 60%;
+  }
+
+  #mika .reactor-about-card:nth-child(3) {
+    animation-range: entry 20% entry 75%;
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 767px) {
+  #mika .reactor-about-card {
+    transform: none;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  #mika h2,
+  #mika h2 + p,
+  #mika .reactor-about-main,
+  #mika .reactor-about-card,
+  #mika .reactor-about-main::before,
+  #mika .reactor-about-main::after,
+  #mika .reactor-about-card::before,
+  #mika .reactor-about-card::after,
+  #mika .reactor-about-card > div.relative::before {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+  }
+}

@@ -1,0 +1,291 @@
+
+/* =========================================
+   KOPOSQUAD RECRUITMENT – REACTOR SYSTEM
+========================================= */
+
+.reactor-recruitment {
+  isolation: isolate;
+  scroll-margin-top: 80px;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 59px,
+      rgba(168, 85, 247, 0.035) 60px,
+      transparent 61px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #1c0c2b,
+      #08050e 65%,
+      #020202
+    );
+}
+
+/* REKRYTOINTIKORTIT */
+
+.reactor-recruit-card {
+  --recruit-color: 168, 85, 247;
+
+  position: relative;
+  min-height: 230px;
+
+  border: 1px solid rgba(var(--recruit-color), 0.4);
+
+  background: linear-gradient(
+    145deg,
+    #21112f,
+    #0b0711
+  );
+
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+/* NEONREUNAT */
+
+.reactor-recruit-card::before,
+.reactor-recruit-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 40%;
+  height: 2px;
+  background: rgb(var(--recruit-color));
+  box-shadow: 0 0 18px rgb(var(--recruit-color));
+  pointer-events: none;
+  transition: width 0.4s ease;
+}
+
+.reactor-recruit-card::after,
+.reactor-recruit-cta::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 18px;
+  width: 30%;
+  height: 2px;
+  background: rgb(var(--recruit-color));
+  box-shadow: 0 0 18px rgb(var(--recruit-color));
+  pointer-events: none;
+  transition: width 0.4s ease;
+}
+
+/* HOVER */
+
+.reactor-recruit-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(var(--recruit-color));
+
+  background: linear-gradient(
+    145deg,
+    #35164c,
+    #10091b
+  );
+}
+
+.reactor-recruit-card:hover::before {
+  width: 75%;
+}
+
+.reactor-recruit-card:hover::after {
+  width: 55%;
+}
+
+/* KORTTIEN NUMEROINTI */
+
+.reactor-recruit-card:nth-child(1) {
+  --recruit-number: "01";
+}
+
+.reactor-recruit-card:nth-child(2) {
+  --recruit-number: "02";
+}
+
+.reactor-recruit-card:nth-child(3) {
+  --recruit-number: "03";
+}
+
+.reactor-recruit-card:nth-child(4) {
+  --recruit-number: "04";
+}
+
+.reactor-recruit-card:nth-child(5) {
+  --recruit-number: "05";
+}
+
+.reactor-recruit-card:nth-child(6) {
+  --recruit-number: "06";
+}
+
+.reactor-recruit-card h3::before {
+  content: var(--recruit-number);
+  display: block;
+  margin-bottom: 16px;
+  color: rgb(var(--recruit-color));
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.reactor-recruit-card h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 900;
+}
+
+.reactor-recruit-card p {
+  line-height: 1.8;
+}
+
+/* SINÄ? – ERIKOISKORTTI */
+
+.reactor-recruit-special {
+  --recruit-color: 232, 121, 249;
+
+  background: linear-gradient(
+    135deg,
+    #4a1768,
+    #260d40,
+    #3b124c
+  );
+}
+
+.reactor-recruit-special:hover {
+  background: linear-gradient(
+    135deg,
+    #69238d,
+    #361354,
+    #4b185e
+  );
+}
+
+.reactor-recruit-special::before {
+  animation: reactorRecruitPulse 3s ease-in-out infinite;
+}
+
+/* HAE MUKAAN – PÄÄPANEELI */
+
+.reactor-recruit-cta {
+  --recruit-color: 192, 132, 252;
+
+  border: 1px solid rgba(192, 132, 252, 0.45);
+
+  background:
+    radial-gradient(
+      ellipse at bottom,
+      rgba(126, 34, 206, 0.3),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #21112f,
+      #0b0711,
+      #21112f
+    );
+
+  clip-path: polygon(
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%,
+    0 24px
+  );
+}
+
+.reactor-recruit-cta a {
+  border-radius: 0;
+  border: 1px solid #c084fc;
+
+  background: linear-gradient(
+    110deg,
+    #581c87,
+    #9333ea,
+    #7e22ce
+  );
+
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+  transition: all 0.3s ease;
+}
+
+.reactor-recruit-cta a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.5);
+  background: linear-gradient(
+    110deg,
+    #7e22ce,
+    #c026d3,
+    #9333ea
+  );
+}
+
+/* ANIMAATIO */
+
+@keyframes reactorRecruitPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-recruitment {
+    padding: 70px 16px;
+  }
+
+  .reactor-recruitment h2 {
+    font-size: 32px;
+  }
+
+  .reactor-recruit-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .reactor-recruit-cta {
+    padding: 28px 20px;
+  }
+
+  .reactor-recruit-cta h3 {
+    font-size: 26px;
+  }
+
+  .reactor-recruit-cta p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-recruit-card,
+  .reactor-recruit-card::before,
+  .reactor-recruit-card::after,
+  .reactor-recruit-cta a {
+    animation: none;
+    transition: none;
+  }
+
+  .reactor-recruit-card:hover,
+  .reactor-recruit-cta a:hover {
+    transform: none;
+  }
+}

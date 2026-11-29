@@ -1,0 +1,185 @@
+/* =========================================
+   KOPOSQUAD ABOUT – REACTOR SYSTEM
+========================================= */
+
+.reactor-about {
+  scroll-margin-top: 80px;
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 65px,
+      rgba(168, 85, 247, 0.025) 66px,
+      transparent 67px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #190b28,
+      #08040e 60%,
+      #020202
+    );
+}
+
+/* ISO ESITTELYPANEELI */
+
+.reactor-about-main {
+  position: relative;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: linear-gradient(
+    135deg,
+    #21112f,
+    #0b0711,
+    #170b24
+  );
+  clip-path: polygon(
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%,
+    0 24px
+  );
+  transition: border-color 0.4s ease;
+}
+
+.reactor-about-main:hover {
+  border-color: #c084fc;
+}
+
+/* KOLME PIENEMPÄÄ KORTTIA */
+
+.reactor-about-card {
+  position: relative;
+  min-height: 240px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: linear-gradient(
+    145deg,
+    #21112f,
+    #0c0813
+  );
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+  transition: all 0.35s ease;
+}
+
+.reactor-about-card:hover {
+  transform: translateY(-6px);
+  border-color: #c084fc;
+  background: linear-gradient(
+    145deg,
+    #34174b,
+    #10091b
+  );
+}
+
+/* NEONREUNAT */
+
+.reactor-about-main::before,
+.reactor-about-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 40%;
+  height: 2px;
+  background: #c084fc;
+  box-shadow: 0 0 18px #a855f7;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.reactor-about-main::after,
+.reactor-about-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 24px;
+  width: 35%;
+  height: 2px;
+  background: #a855f7;
+  box-shadow: 0 0 18px #a855f7;
+  pointer-events: none;
+}
+
+/* KORTTIEN NUMEROINTI */
+
+.reactor-about-card:nth-child(1) {
+  --card-number: "01";
+}
+
+.reactor-about-card:nth-child(2) {
+  --card-number: "02";
+}
+
+.reactor-about-card:nth-child(3) {
+  --card-number: "03";
+}
+
+.reactor-about-card h3::before {
+  content: var(--card-number);
+  display: block;
+  margin-bottom: 16px;
+  color: #c084fc;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.reactor-about-card h3 {
+  font-weight: 900;
+  transition: color 0.3s ease;
+}
+
+.reactor-about-card:hover h3 {
+  color: #e9d5ff;
+}
+
+.reactor-about-card p {
+  color: #b4afbf;
+  line-height: 1.8;
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-about-main {
+    padding: 24px;
+  }
+
+  .reactor-about-main p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .reactor-about-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .reactor-about-card h3 {
+    font-size: 24px;
+  }
+
+  .reactor-about h2 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-about-main,
+  .reactor-about-card {
+    transition: none;
+  }
+
+  .reactor-about-card:hover {
+    transform: none;
+  }
+}

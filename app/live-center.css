@@ -1,0 +1,257 @@
+/* =========================================
+   KOPOSQUAD LIVE CENTER – REACTOR SYSTEM
+========================================= */
+
+.reactor-live-center {
+  border-top: 1px solid rgba(168, 85, 247, 0.25);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 55px,
+      rgba(168, 85, 247, 0.025) 56px,
+      transparent 57px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #170923 0%,
+      #08040e 50%,
+      #020202 100%
+    );
+}
+
+/* JÄSENTEN LIVE-KORTIT */
+
+.reactor-live-card {
+  --reactor-color: 168, 85, 247;
+  position: relative;
+  min-height: 165px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(var(--reactor-color), 0.45);
+  border-radius: 0;
+  background: linear-gradient(145deg, #1b1028, #08060d);
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  transition: all 0.3s ease;
+}
+
+.reactor-live-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 45%;
+  height: 2px;
+  background: rgb(var(--reactor-color));
+  box-shadow: 0 0 15px rgb(var(--reactor-color));
+}
+
+.reactor-live-card::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: 35%;
+  height: 2px;
+  background: rgba(var(--reactor-color), 0.8);
+}
+
+.reactor-live-card:hover {
+  transform: translateY(-5px);
+  border-color: rgb(var(--reactor-color));
+  background: linear-gradient(145deg, #28143c, #09060f);
+}
+
+/* VIHREÄ LIVE-TILA */
+
+.reactor-live-card.is-live {
+  --reactor-color: 34, 197, 94;
+  background: linear-gradient(145deg, #10291b, #050d09);
+  animation: reactorLivePulse 3s infinite;
+}
+
+.reactor-live-card.is-live:hover {
+  background: linear-gradient(145deg, #16452a, #07130c);
+}
+
+.reactor-live-card.is-live .text-red-400,
+.reactor-live-panel .text-red-400 {
+  color: #4ade80 !important;
+}
+
+.reactor-live-card.is-live .bg-red-500,
+.reactor-live-panel .bg-red-500 {
+  background: #22c55e !important;
+}
+
+.reactor-live-card.is-live a {
+  background: #15803d !important;
+  color: white;
+  border: 1px solid #4ade80;
+  border-radius: 0;
+}
+
+/* TWITCH PLAYER JA CHAT */
+
+.reactor-live-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  border-radius: 0;
+  background: #060b08;
+  box-shadow:
+    0 0 35px rgba(34, 197, 94, 0.12),
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+.reactor-live-panel > div:first-child {
+  background: linear-gradient(
+    90deg,
+    #10291b,
+    #080d0a,
+    #10291b
+  ) !important;
+}
+
+.reactor-live-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 20;
+  pointer-events: none;
+  background: #4ade80;
+  box-shadow: 0 0 20px #22c55e;
+}
+
+/* ANIMAATIOT */
+
+@keyframes reactorLivePulse {
+  0%, 100% {
+    border-color: rgba(34, 197, 94, 0.45);
+  }
+
+  50% {
+    border-color: rgba(74, 222, 128, 1);
+  }
+}
+
+/* MOBIILI */
+
+@media (max-width: 640px) {
+  .reactor-live-card {
+    min-height: 145px;
+    padding: 16px;
+  }
+
+  .reactor-live-center {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-live-card {
+    animation: none;
+    transition: none;
+  }
+}
+/* LIVE CENTER – VIIMEISTELY */
+
+.reactor-live-center .border-red-500\/30,
+.reactor-live-center .border-red-400\/60 {
+  border-color: rgba(34, 197, 94, 0.6) !important;
+}
+
+.reactor-live-center .bg-red-500\/10,
+.reactor-live-center .bg-red-500\/15 {
+  background: rgba(34, 197, 94, 0.12) !important;
+}
+
+.reactor-live-center .text-red-400 {
+  color: #4ade80 !important;
+}
+
+.reactor-live-center .bg-red-500 {
+  background: #22c55e !important;
+}
+
+.reactor-live-center .shadow-\[0_0_20px_rgba\(239\,68\,68\,0\.28\)\] {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.28) !important;
+}
+
+.reactor-live-panel a {
+  border: 1px solid #4ade80;
+  border-radius: 0 !important;
+  background: #15803d !important;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.reactor-live-panel a:hover {
+  background: #16a34a !important;
+}
+
+.reactor-live-center button {
+  border-radius: 0;
+}
+
+.reactor-live-center {
+  scroll-margin-top: 80px;
+}
+/* LIVE CENTER – OFFLINE PANEL */
+
+.reactor-live-offline {
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: linear-gradient(
+    145deg,
+    #1c102b,
+    #08050e,
+    #13091f
+  );
+  clip-path: polygon(
+    24px 0,
+    100% 0,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    0 100%,
+    0 24px
+  );
+}
+
+.reactor-live-offline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 40%;
+  height: 2px;
+  background: #a855f7;
+  box-shadow: 0 0 20px #a855f7;
+}
+
+.reactor-live-offline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 24px;
+  width: 40%;
+  height: 2px;
+  background: #a855f7;
+  box-shadow: 0 0 20px #a855f7;
+}
+
+.reactor-live-offline a {
+  border-radius: 0;
+  border: 1px solid #c084fc;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}

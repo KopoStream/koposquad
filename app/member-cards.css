@@ -532,3 +532,107 @@ content: none;
     animation: none;
   }
 }
+/* =========================================
+   REACTOR – ANIMATED USERNAMES
+========================================= */
+
+.reactor-card h3,
+.reactor-live-card h3 {
+  --name-glow: #c084fc;
+
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 30%,
+    #d8b4fe 42%,
+    #a855f7 50%,
+    #f3d5ff 58%,
+    #ffffff 70%,
+    #ffffff 100%
+  );
+
+  background-size: 300% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: reactorUsernameFlow 5s linear infinite;
+
+  filter: drop-shadow(0 0 5px #a855f733);
+
+  transition: filter 0.4s ease;
+}
+
+/* LIVE – VIHREÄ NEON */
+
+.reactor-card.is-live h3,
+.reactor-live-card.is-live h3 {
+  --name-glow: #22c55e;
+
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 30%,
+    #86efac 42%,
+    #22c55e 50%,
+    #bbf7d0 58%,
+    #ffffff 70%,
+    #ffffff 100%
+  );
+
+  filter: drop-shadow(0 0 6px #22c55e55);
+}
+
+/* HOVER – VOIMAKKAAMPI HEHKU */
+
+.reactor-card:hover h3,
+.reactor-live-card:hover h3 {
+  filter: drop-shadow(0 0 10px var(--name-glow));
+  animation-duration: 2s;
+}
+
+/* LIIKKUVA VALOTEHOSTE */
+
+@keyframes reactorUsernameFlow {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ERI AIKAAN LIIKKUVAT VALOT */
+
+.reactor-card:nth-child(2n) h3,
+.reactor-live-card:nth-child(2n) h3 {
+  animation-delay: -1s;
+}
+
+.reactor-card:nth-child(3n) h3,
+.reactor-live-card:nth-child(3n) h3 {
+  animation-delay: -2s;
+}
+
+.reactor-card:nth-child(4n) h3,
+.reactor-live-card:nth-child(4n) h3 {
+  animation-delay: -3s;
+}
+
+.reactor-card:nth-child(5n) h3,
+.reactor-live-card:nth-child(5n) h3 {
+  animation-delay: -4s;
+}
+
+/* SAAVUTETTAVUUS */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-card h3,
+  .reactor-live-card h3 {
+    animation: none !important;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

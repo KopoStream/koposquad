@@ -1,0 +1,962 @@
+
+/* =========================================
+   KOPOSQUAD NAVIGATION – REACTOR SYSTEM
+========================================= */
+
+/* YLÄPALKKI */
+
+.reactor-navigation {
+  border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 5, 12, 0.98),
+    rgba(24, 10, 35, 0.96),
+    rgba(8, 5, 12, 0.98)
+  );
+
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* YLÄPALKIN NEONVIIVA */
+
+.reactor-navigation::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #7e22ce,
+    #d8b4fe,
+    #7e22ce,
+    transparent
+  );
+
+  box-shadow: 0 0 15px #a855f7;
+  pointer-events: none;
+}
+
+/* KOPOSQUAD LOGO */
+
+.reactor-navigation a[href="#"] {
+  letter-spacing: -1.5px;
+  font-weight: 900;
+}
+
+.reactor-navigation a[href="#"] span:first-child {
+  color: #a855f7;
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+}
+
+/* YLÄPALKIN PAINIKKEET */
+
+.reactor-navigation button,
+.reactor-navigation a[href*="discord"] {
+  position: relative;
+  border-radius: 0;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+
+  background: linear-gradient(
+    135deg,
+    #251136,
+    #0d0815
+  );
+
+  clip-path: polygon(
+    7px 0,
+    100% 0,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0 100%,
+    0 7px
+  );
+}
+
+.reactor-navigation button::before,
+.reactor-navigation a[href*="discord"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 45%;
+  height: 2px;
+  background: #c084fc;
+  pointer-events: none;
+}
+
+.reactor-navigation button:hover,
+.reactor-navigation a[href*="discord"]:hover {
+  border-color: #c084fc;
+  background: #35164c;
+  color: white;
+}
+
+/* =========================================
+   SIVUVALIKKO
+========================================= */
+
+.reactor-navigation-menu {
+  border-right: 1px solid rgba(168, 85, 247, 0.6);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 49px,
+      rgba(168, 85, 247, 0.035) 50px,
+      transparent 51px
+    ),
+    linear-gradient(
+      145deg,
+      #170b23,
+      #08050e 65%,
+      #1b0b29
+    );
+
+  box-shadow: 20px 0 80px rgba(0, 0, 0, 0.7);
+}
+
+.reactor-navigation-menu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #c084fc,
+    #7e22ce,
+    transparent
+  );
+
+  box-shadow: 0 0 20px #a855f7;
+  pointer-events: none;
+}
+
+/* VALIKON PAINIKKEET JA LINKIT */
+
+.reactor-navigation-menu button,
+.reactor-navigation-menu a {
+  border-radius: 0;
+}
+
+.reactor-navigation-menu button:hover,
+.reactor-navigation-menu a:hover {
+  background-color: rgba(168, 85, 247, 0.13);
+  color: #e9d5ff;
+}
+
+.reactor-navigation-menu button:focus-visible,
+.reactor-navigation-menu a:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   HAKUIKKUNA
+========================================= */
+
+.reactor-search-panel {
+  isolation: isolate;
+  border: 1px solid rgba(168, 85, 247, 0.6);
+
+  background: linear-gradient(
+    145deg,
+    #251137,
+    #0b0711 65%,
+    #1c0b29
+  );
+
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+}
+
+.reactor-search-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 45%;
+  height: 2px;
+
+  background: #c084fc;
+  box-shadow: 0 0 20px #a855f7;
+  pointer-events: none;
+}
+
+.reactor-search-panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+  width: 35%;
+  height: 2px;
+
+  background: #a855f7;
+  box-shadow: 0 0 20px #a855f7;
+  pointer-events: none;
+}
+
+.reactor-search-panel input {
+  border-radius: 0;
+  border-color: rgba(168, 85, 247, 0.5);
+  background: #0b0711;
+}
+
+.reactor-search-panel input:focus {
+  border-color: #c084fc;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.reactor-search-panel button,
+.reactor-search-panel a {
+  border-radius: 0;
+}
+
+/* =========================================
+   NAVIGAATION VIERITYSKORJAUS
+========================================= */
+
+main section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* NÄPPÄIMISTÖLLÄ KÄYTTÄMINEN */
+
+.reactor-navigation button:focus-visible,
+.reactor-navigation a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #e9d5ff;
+}
+
+/* =========================================
+   REACTOR 2.0 – NAVIGATION ANIMATIONS
+========================================= */
+
+/* LIIKKUVA YLÄPALKIN ENERGIAVIIVA */
+
+.reactor-navigation::after {
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #581c87 20%,
+    #a855f7 40%,
+    #ffffff 50%,
+    #a855f7 60%,
+    #581c87 80%,
+    transparent 100%
+  );
+
+  background-size: 250% 100%;
+  animation: reactorNavEnergy 5s linear infinite;
+}
+
+@keyframes reactorNavEnergy {
+  0% {
+    background-position: 250% 0;
+  }
+
+  100% {
+    background-position: -250% 0;
+  }
+}
+
+/* YLÄPALKIN LIIKKUVA TAUSTAVALO */
+
+.reactor-navigation {
+  background-size: 200% 100%;
+  animation: reactorNavBackground 12s ease infinite;
+}
+
+@keyframes reactorNavBackground {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* PAINIKKEIDEN VALOPYYHKÄISY */
+
+.reactor-navigation button,
+.reactor-navigation a[href*="discord"] {
+  overflow: hidden;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.reactor-navigation button::after,
+.reactor-navigation a[href*="discord"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(216, 180, 254, 0.3) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-150%);
+  animation: reactorNavButtonScan 7s ease infinite;
+  pointer-events: none;
+}
+
+.reactor-navigation button:nth-child(2)::after {
+  animation-delay: 1s;
+}
+
+.reactor-navigation button:nth-child(3)::after {
+  animation-delay: 2s;
+}
+
+@keyframes reactorNavButtonScan {
+  0%, 65% {
+    transform: translateX(-150%);
+  }
+
+  90%, 100% {
+    transform: translateX(150%);
+  }
+}
+
+.reactor-navigation button:hover,
+.reactor-navigation a[href*="discord"]:hover {
+  transform: translateY(-2px);
+  background: #42176b;
+}
+
+/* =========================================
+   PÄÄVALIKON ANIMOITU TAUSTA
+========================================= */
+
+.reactor-navigation-menu {
+  background-size: 100% 100%, 200% 200%;
+  animation: reactorMenuBackground 14s ease infinite;
+}
+
+@keyframes reactorMenuBackground {
+  0%, 100% {
+    background-position: 0 0, 0% 0%;
+  }
+
+  50% {
+    background-position: 0 0, 100% 100%;
+  }
+}
+
+/* VALIKON PYSTYSUUNTAINEN ENERGIAVIRTA */
+
+.reactor-navigation-menu::after {
+  width: 3px;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #581c87,
+    #a855f7,
+    #ffffff,
+    #c084fc,
+    #581c87,
+    transparent
+  );
+
+  background-size: 100% 250%;
+
+  animation: reactorMenuEnergy 4s linear infinite;
+
+  box-shadow:
+    0 0 10px #a855f7,
+    0 0 25px rgba(168, 85, 247, 0.6);
+}
+
+@keyframes reactorMenuEnergy {
+  from {
+    background-position: 0 250%;
+  }
+
+  to {
+    background-position: 0 -250%;
+  }
+}
+
+/* VALIKKOLINKKIEN UUDET EFEKTIT */
+
+.reactor-navigation-menu a,
+.reactor-navigation-menu button {
+  position: relative;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    padding-left 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.reactor-navigation-menu a::before,
+.reactor-navigation-menu button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 3px;
+
+  background: #c084fc;
+  box-shadow: 0 0 15px #a855f7;
+
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+
+  pointer-events: none;
+}
+
+.reactor-navigation-menu a:hover::before,
+.reactor-navigation-menu button:hover::before {
+  transform: scaleY(1);
+}
+
+.reactor-navigation-menu a:hover,
+.reactor-navigation-menu button:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0.22),
+    rgba(168, 85, 247, 0.02)
+  );
+
+  color: #ffffff;
+
+  box-shadow: inset 0 0 20px
+    rgba(168, 85, 247, 0.08);
+}
+
+/* VALIKON PORRASTETTU ILMESTYMINEN */
+
+.reactor-navigation-menu.translate-x-0 a,
+.reactor-navigation-menu.translate-x-0 button {
+  animation: reactorMenuItemEnter 0.6s ease both;
+}
+
+.reactor-navigation-menu.translate-x-0
+  :nth-child(2) > :is(a, button) {
+  animation-delay: 0.08s;
+}
+
+.reactor-navigation-menu.translate-x-0
+  :nth-child(3) > :is(a, button) {
+  animation-delay: 0.16s;
+}
+
+.reactor-navigation-menu.translate-x-0
+  :nth-child(4) > :is(a, button) {
+  animation-delay: 0.24s;
+}
+
+.reactor-navigation-menu.translate-x-0
+  :nth-child(5) > :is(a, button) {
+  animation-delay: 0.32s;
+}
+
+@keyframes reactorMenuItemEnter {
+  from {
+    opacity: 0;
+    translate: -20px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* HAKUIKKUNAN KÄYNNISTYSANIMAATIO */
+
+.reactor-search-panel {
+  animation: reactorSearchEnter 0.4s ease both;
+}
+
+@keyframes reactorSearchEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reactor-search-panel::before,
+.reactor-search-panel::after {
+  animation: reactorSearchPulse 3s ease infinite;
+}
+
+@keyframes reactorSearchPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px #c084fc;
+  }
+}
+
+/* SAAVUTETTAVUUS */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-navigation,
+  .reactor-navigation *,
+  .reactor-navigation-menu,
+  .reactor-navigation-menu *,
+  .reactor-search-panel,
+  .reactor-search-panel * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reactor-navigation::after,
+  .reactor-navigation-menu::after,
+  .reactor-navigation button::after,
+  .reactor-navigation a::after,
+  .reactor-search-panel::before,
+  .reactor-search-panel::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   REACTOR 2.0 – ADVANCED NAVIGATION
+========================================= */
+
+/* SYSTEM STATUS */
+
+.reactor-menu-status {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  margin: 18px 28px 0;
+  padding: 16px;
+
+  border: 1px solid rgba(34, 197, 94, 0.35);
+
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.1),
+    rgba(5, 10, 12, 0.95)
+  );
+
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.reactor-menu-status-top,
+.reactor-menu-status-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #86efac;
+}
+
+.reactor-menu-status-title {
+  margin: 12px 0;
+
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #4ade80;
+
+  text-shadow: 0 0 18px
+    rgba(34, 197, 94, 0.65);
+}
+
+/* SYKKIVÄ VIHREÄ VALO */
+
+.reactor-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+
+  animation: reactorStatusPulse 2s infinite;
+}
+
+@keyframes reactorStatusPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px #22c55e;
+  }
+
+  50% {
+    box-shadow:
+      0 0 12px #22c55e,
+      0 0 22px #22c55e;
+  }
+}
+
+/* LIIKKUVAT ENERGIAPALKIT */
+
+.reactor-status-bars {
+  display: flex;
+  gap: 3px;
+  margin: 14px 0;
+  height: 18px;
+}
+
+.reactor-status-bars span {
+  flex: 1;
+  background: #22c55e;
+  transform-origin: bottom;
+
+  animation: reactorStatusBars 1.8s ease infinite;
+}
+
+@keyframes reactorStatusBars {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* SYSTEM-PANEELIN VALOPYYHKÄISY */
+
+.reactor-menu-status::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(74, 222, 128, 0.13) 50%,
+    transparent 70%
+  );
+
+  animation: reactorSystemScan 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes reactorSystemScan {
+  from {
+    transform: translateX(-150%);
+  }
+
+  to {
+    transform: translateX(150%);
+  }
+}
+
+/* =========================================
+   PÄÄVALIKON UUDET KORTIT
+========================================= */
+
+.reactor-navigation-menu .space-y-1 > a,
+.reactor-navigation-menu .space-y-1 > button {
+  margin-bottom: 6px;
+
+  border: 1px solid rgba(168, 85, 247, 0.15);
+
+  background: linear-gradient(
+    110deg,
+    rgba(168, 85, 247, 0.08),
+    rgba(10, 6, 17, 0.6)
+  );
+
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.reactor-navigation-menu .space-y-1 > a:hover,
+.reactor-navigation-menu .space-y-1 > button:hover {
+  border-color: #a855f7;
+  background: linear-gradient(
+    90deg,
+    #35134d,
+    #13091e
+  );
+
+  padding-left: 24px;
+}
+
+/* KIRJAUTUMISPAINIKE */
+
+.reactor-navigation-menu a[href="/kirjaudu"] {
+  border: 1px solid #a855f7;
+
+  background: linear-gradient(
+    110deg,
+    #3b1260,
+    #190b2b,
+    #3b1260
+  );
+
+  background-size: 200% 100%;
+  animation: reactorLoginEnergy 4s ease infinite;
+}
+
+@keyframes reactorLoginEnergy {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* TAUSTAN KS-LOGO */
+
+.reactor-navigation-menu img[src="/images/ks-logo.png.png"] {
+  animation: reactorMenuLogo 9s ease-in-out infinite;
+}
+
+@keyframes reactorMenuLogo {
+  0%, 100% {
+    opacity: 0.035;
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  50% {
+    opacity: 0.12;
+    transform: translateY(-20px) rotate(-8deg);
+  }
+}
+
+/* =========================================
+   OIKEANPUOLEINEN ALAVALIKKO
+========================================= */
+
+.reactor-submenu {
+  isolation: isolate;
+
+  border-right: 1px solid
+    rgba(168, 85, 247, 0.45);
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 49px,
+      rgba(168, 85, 247, 0.04) 50px,
+      transparent 51px
+    ),
+    linear-gradient(
+      145deg,
+      #20102e,
+      #08050e 65%,
+      #170b24
+    );
+
+  box-shadow: 30px 0 80px
+    rgba(0, 0, 0, 0.65);
+}
+
+/* ALAVALIKON LIIKKUVA REUNAVALO */
+
+.reactor-submenu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #7e22ce,
+    #e9d5ff,
+    #a855f7,
+    transparent
+  );
+
+  background-size: 100% 250%;
+  animation: reactorMenuEnergy 5s linear infinite;
+
+  pointer-events: none;
+}
+
+/* ALAVALIKON OTSIKKO */
+
+.reactor-submenu h2 {
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px #9333ea;
+}
+
+/* ALAVALIKON PAINIKKEET */
+
+.reactor-submenu a {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 12px;
+  padding: 18px 32px 18px 20px;
+
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 0;
+
+  background: linear-gradient(
+    135deg,
+    #241233,
+    #0d0815
+  );
+
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* NEONVIIVA */
+
+.reactor-submenu a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 35%;
+  height: 2px;
+
+  background: #c084fc;
+  box-shadow: 0 0 15px #a855f7;
+
+  pointer-events: none;
+}
+
+/* NUOLI */
+
+.reactor-submenu a::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 24px;
+  color: #c084fc;
+
+  transition: right 0.3s ease;
+}
+
+.reactor-submenu a:hover {
+  border-color: #c084fc;
+  background: #32164a;
+  transform: translateX(4px);
+}
+
+.reactor-submenu a:hover::after {
+  right: 8px;
+}
+
+/* ALAVALIKON ILMESTYMINEN */
+
+.reactor-submenu.opacity-100 a {
+  animation: reactorSubmenuEnter 0.5s ease both;
+}
+
+.reactor-submenu a:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.reactor-submenu a:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.reactor-submenu a:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.reactor-submenu a:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes reactorSubmenuEnter {
+  from {
+    opacity: 0;
+    translate: -20px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* PIENEMMÄT NÄYTÖT */
+
+@media (max-width: 850px) {
+  .reactor-submenu.opacity-100 {
+    left: 0 !important;
+    z-index: 91;
+  }
+}
+
+/* VÄHENNETTY LIIKE */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-menu-status *,
+  .reactor-menu-status::after,
+  .reactor-navigation-menu a,
+  .reactor-navigation-menu img,
+  .reactor-submenu *,
+  .reactor-submenu::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
