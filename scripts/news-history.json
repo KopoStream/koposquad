@@ -1,5 +1,17 @@
 [
   {
+    "id": "site-5785cd6b2ae88e2afd83aa2d8741534a11eac4a9",
+    "category": "Sivustopäivitykset",
+    "label": "Sivustopäivitys",
+    "title": "KOPOSQUAD Reactor - Complete desktop redesign",
+    "description": "Sivuston uusi päivitys: KOPOSQUAD Reactor - Complete desktop redesign.",
+    "image": "/images/publicog-image.png",
+    "href": "/",
+    "button": "Tutustu päivitykseen",
+    "date": "2026-11-29T11:10:29+02:00",
+    "portrait": false
+  },
+  {
     "id": "site-e277943994fbb202a42557811037243565b5a165",
     "category": "Sivustopäivitykset",
     "label": "Sivustopäivitys",
