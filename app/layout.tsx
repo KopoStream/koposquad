@@ -91,13 +91,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const maintenanceMode =
+    process.env.MAINTENANCE_MODE === "true" &&
+    process.env.NODE_ENV === "production";
+
   return (
     <html lang="fi">
-<body className="bg-black text-white">
-  {children}
-  <CookieConsent />
-  
-</body>
+      <body className="bg-black text-white">
+        {maintenanceMode ? (
+          <main className="flex min-h-screen flex-col items-center justify-center bg-[#09070e] px-6 text-center">
+            <h1 className="text-4xl font-black tracking-widest text-purple-400 md:text-6xl">
+              KOPOSQUAD
+            </h1>
+
+            <div className="my-8 h-[2px] w-20 bg-purple-500" />
+
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Sivustoa uudistetaan
+            </h2>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
+              KOPOSQUADin verkkosivustoa uudistetaan
+              parhaillaan. Palaamme pian entistä
+              parempana.
+            </p>
+
+            <p className="mt-4 text-zinc-400">
+              Kiitos kärsivällisyydestä!
+            </p>
+
+            <p className="mt-16 text-xs tracking-widest text-zinc-500">
+              © 2026 KOPOSQUAD
+            </p>
+          </main>
+        ) : (
+          <>
+            {children}
+            <CookieConsent />
+          </>
+        )}
+      </body>
     </html>
   );
 }
