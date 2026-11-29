@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "../../member-profiles.css";
 
 type Stream = {
   user_login: string;
@@ -17,6 +18,17 @@ type TwitchClip = {
   broadcaster_name: string;
   broadcaster_id?: string;
   view_count: number;
+  created_at: string;
+};
+
+type TwitchVideo = {
+  id: string;
+  title: string;
+  url: string;
+  thumbnail_url: string;
+  created_at: string;
+  view_count: number;
+  duration: string;
 };
 
 const twitchUsername = "kopostream";
@@ -30,6 +42,9 @@ export default function KopoProfilePage() {
 
   const [clips, setClips] = useState<TwitchClip[]>([]);
   const [clipsLoading, setClipsLoading] = useState(true);
+  const [videos, setVideos] = useState<TwitchVideo[]>([]);
+const [activityLoading, setActivityLoading] = useState(true);
+const [activityError, setActivityError] = useState(false);
 
   useEffect(() => {
     setTwitchParent(window.location.hostname);
@@ -83,7 +98,7 @@ export default function KopoProfilePage() {
   useEffect(() => {
   async function fetchClips() {
     try {
-      const response = await fetch("/api/live/clips", {
+      const response = await fetch(`/api/live/clips?mode=profile&user=${twitchUsername}`, {
         cache: "no-store",
       });
 
@@ -93,13 +108,7 @@ export default function KopoProfilePage() {
 
       const data: { data?: TwitchClip[] } = await response.json();
 
-      const kopoClips = (data.data || [])
-        .filter(
-          (clip) =>
-            clip.broadcaster_name.toLowerCase() === "kopo" ||
-            clip.broadcaster_name.toLowerCase() === "kopostream"
-        )
-        .slice(0, 3);
+const kopoClips = data.data || [];
 
       setClips(kopoClips);
     } catch {
@@ -111,9 +120,73 @@ export default function KopoProfilePage() {
 
     fetchClips();
   }, []);
+useEffect(() => {
+  async function fetchActivity() {
+    try {
+      const response = await fetch(
+        `/api/live/activity?user=${twitchUsername}`,
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error("Toiminnan hakeminen epäonnistui.");
+      }
+
+      const data = await response.json();
+      setVideos(data.data || []);
+      setActivityError(false);
+    } catch {
+      setVideos([]);
+      setActivityError(true);
+    } finally {
+      setActivityLoading(false);
+    }
+  }
+
+  fetchActivity();
+}, []);
+
+  const popularClips = [...clips]
+  .sort((a, b) => b.view_count - a.view_count)
+  .slice(0, 6);
+
+const latestClips = [...clips]
+  .sort(
+    (a, b) =>
+      new Date(b.created_at).getTime() -
+      new Date(a.created_at).getTime()
+  )
+  .slice(0, 6);
+
+const activityItems = [
+  ...videos.map((video) => ({
+    id: `video-${video.id}`,
+    type: "LÄHETYSTALLENNE",
+    title: video.title,
+    date: video.created_at,
+    url: video.url,
+    views: video.view_count,
+    duration: video.duration,
+  })),
+  ...latestClips.map((clip) => ({
+    id: `clip-${clip.id}`,
+    type: "UUSI KLIPPI",
+    title: clip.title,
+    date: clip.created_at,
+    url: clip.url,
+    views: clip.view_count,
+    duration: "",
+  })),
+]
+  .sort(
+    (a, b) =>
+      new Date(b.date).getTime() -
+      new Date(a.date).getTime()
+  )
+  .slice(0, 8);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
+    <main className={`reactor-profile relative min-h-screen overflow-hidden bg-black text-white ${isLive ? "is-live" : ""}`}>
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-72 top-[8%] h-[720px] w-[720px] rounded-full bg-purple-700/18 blur-[210px]" />
         <div className="absolute -right-72 top-[34%] h-[760px] w-[760px] rounded-full bg-fuchsia-700/12 blur-[230px]" />
@@ -126,7 +199,7 @@ export default function KopoProfilePage() {
       {/* YLÄVALIKKO */}
 
       <nav className="fixed left-0 right-0 top-0 z-50 border-b border-purple-500/20 bg-black/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5">
           <a href="/" className="text-3xl font-black tracking-tight">
             <span className="text-purple-500">KOPO</span>
             <span className="text-white">SQUAD</span>
@@ -175,7 +248,16 @@ export default function KopoProfilePage() {
 
       {/* PROFIILIN YLÄOSA */}
 
-      <section className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-24 pt-32">
+<div className="profile-navigation">
+  <a href="#profile">01 / ESITTELY</a>
+  <a href="#stats">02 / TILASTOT</a>
+  <a href="#live">03 / LIVE CENTER</a>
+  <a href="#activity">04 / TOIMINTA</a>
+  <a href="#popular-clips">05 / SUOSITUIMMAT</a>
+  <a href="#clips">06 / UUSIMMAT</a>
+</div>
+
+      <section id="profile" className="relative mx-auto max-w-[1600px] overflow-hidden px-6 pb-24 pt-32">
         <div className="pointer-events-none absolute -right-24 top-28 hidden lg:block">
           <div className="absolute inset-0 scale-75 bg-purple-600/18 blur-[95px]" />
           <img
@@ -195,12 +277,13 @@ export default function KopoProfilePage() {
           Takaisin tiimiin
         </a>
 
-        <div className="relative mt-10 grid items-start gap-10 rounded-[32px] border border-purple-500/15 bg-gradient-to-br from-purple-950/20 via-black/35 to-fuchsia-950/10 p-6 shadow-[0_0_55px_rgba(126,34,206,0.10)] backdrop-blur-sm lg:grid-cols-[380px_1fr] lg:p-8">
-          {/* PROFIILIKUVA */}
+<div className="profile-reactor-hero relative mt-10 grid items-start gap-10 p-8 lg:grid-cols-[380px_1fr] lg:p-10">         
+  
+   {/* PROFIILIKUVA */}
 
           <div className="flex flex-col items-center">
-            <div className="relative rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-700 p-[4px] shadow-[0_0_70px_rgba(168,85,247,0.35)]">
-              <div className="overflow-hidden rounded-full bg-black p-[6px]">
+<div className="profile-reactor-avatar relative rounded-full p-[4px]">            
+    <div className="overflow-hidden rounded-full bg-black p-[6px]">
                 <img
                   src="/members/kopo.png.png"
                   alt="Kopo"
@@ -241,6 +324,38 @@ export default function KopoProfilePage() {
                 </span>
               </div>
             )}
+
+            <div id="stats" className="profile-reactor-stats">
+              <div className="profile-stat-heading">
+                KANAVAN TILASTOT
+              </div>
+
+              <div className="profile-stat">
+                <span>Livekatsojat</span>
+                <strong>{isLive ? viewerCount : "—"}</strong>
+              </div>
+
+              <div className="profile-stat">
+                <span>Haetut klipit</span>
+                <strong>{clipsLoading ? "..." : clips.length}</strong>
+              </div>
+
+              <div className="profile-stat">
+                <span>Klippien katselut yhteensä</span>
+                <strong>
+                  {clipsLoading
+                    ? "..."
+                    : clips.reduce((sum, clip) => sum + clip.view_count, 0).toLocaleString("fi-FI")}
+                </strong>
+              </div>
+
+              <div className="profile-stat">
+                <span>Kanavan tila</span>
+                <strong>
+                  {liveLoading ? "..." : isLive ? "LIVE" : "OFFLINE"}
+                </strong>
+              </div>
+            </div>
           </div>
 
           {/* PROFIILITIEDOT */}
@@ -410,7 +525,7 @@ href={`https://www.twitch.tv/${twitchUsername}`}
 
 
 {/* LIVE PLAYER */}
-<section className="relative overflow-hidden border-t border-purple-500/20 bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.26),transparent_48%),linear-gradient(to_bottom,#08030d,#000000)] px-6 py-24">
+<section id="live" className="relative overflow-hidden border-t border-purple-500/20 bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.26),transparent_48%),linear-gradient(to_bottom,#08030d,#000000)] px-6 py-24">
   <div className="pointer-events-none absolute -right-20 top-10 hidden lg:block">
     <img
       src="/images/ks-logo.png.png"
@@ -420,7 +535,7 @@ href={`https://www.twitch.tv/${twitchUsername}`}
   </div>
   <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-700/20 blur-[180px]" />
 
-  <div className="relative z-10 mx-auto max-w-7xl">
+  <div className="relative z-10 mx-auto max-w-[1600px]">
     <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div>
         <p className="text-sm font-black uppercase tracking-[5px] text-purple-400">
@@ -516,8 +631,156 @@ href={`https://www.twitch.tv/${twitchUsername}`}
     )}
   </div>
 </section>
+{/* VIIMEISIN TOIMINTA */}
 
+<section
+  id="activity"
+  className="relative overflow-hidden border-t border-purple-500/20 bg-[#08040d] px-6 py-24"
+>
+  <div className="relative z-10 mx-auto max-w-[1600px]">
 
+    <p className="text-sm font-black uppercase tracking-[5px] text-purple-400">
+      KOPOSTREAM / ACTIVITY CENTER
+    </p>
+
+    <h2 className="mt-3 text-4xl font-black md:text-5xl">
+      VIIMEISIN TOIMINTA
+    </h2>
+
+    <p className="mt-4 text-lg text-gray-400">
+      Seuraa Kopon viimeisimpiä lähetyksiä ja klippejä.
+    </p>
+
+    <div className="profile-activity-timeline">
+
+      {activityLoading || clipsLoading ? (
+        <p className="text-gray-400">
+          Ladataan viimeisintä toimintaa...
+        </p>
+      ) : activityItems.length === 0 ? (
+        <p className="text-gray-400">
+          {activityError
+            ? "Toiminnan hakeminen epäonnistui."
+            : "Ei viimeaikaista toimintaa."}
+        </p>
+      ) : (
+        activityItems.map((item) => (
+          <div key={item.id} className="profile-activity-item">
+
+            <div className="profile-activity-dot" />
+
+            <div className="profile-activity-content">
+
+              <p className="profile-activity-type">
+                {item.type}
+              </p>
+
+              <p className="mt-2 text-sm text-gray-400">
+                {new Date(item.date).toLocaleString("fi-FI")}
+              </p>
+
+              <h3 className="mt-3 text-xl font-black">
+                {item.title}
+              </h3>
+
+              <div className="mt-4 flex flex-wrap gap-5 text-sm text-gray-400">
+                <span>
+                  {item.views.toLocaleString("fi-FI")} katselua
+                </span>
+
+                {item.duration && (
+                  <span>Kesto: {item.duration}</span>
+                )}
+              </div>
+
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="profile-activity-button"
+              >
+                KATSO TWITCHISSÄ →
+              </a>
+
+            </div>
+          </div>
+        ))
+      )}
+
+    </div>
+
+    {activityError && activityItems.length > 0 && (
+      <p className="mt-4 text-sm text-gray-400">
+        Lähetystietoja ei voitu hakea.
+      </p>
+    )}
+
+  </div>
+</section>
+<section
+  id="popular-clips"
+  className="relative overflow-hidden border-t border-purple-500/20 bg-[#09050f] px-6 py-24"
+>
+  <div className="relative z-10 mx-auto max-w-[1600px]">
+    <p className="text-sm font-black uppercase tracking-[5px] text-purple-400">
+      KOPOSTREAM / HALL OF FAME
+    </p>
+
+    <h2 className="mt-3 text-4xl font-black md:text-5xl">
+      SUOSITUIMMAT TWITCH-KLIPIT
+    </h2>
+
+    <p className="mt-4 text-lg text-gray-400">
+      Kopon katsotuimmat klipit.
+    </p>
+
+    <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {popularClips.map((clip, index) => (
+        <article key={clip.id} className="group overflow-hidden">
+          <a
+            href={clip.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative block aspect-video overflow-hidden"
+          >
+            <img
+              src={clip.thumbnail_url}
+              alt={clip.title}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+            />
+
+            <div className="absolute left-3 top-3 bg-purple-600 px-4 py-2 text-xl font-black">
+              #{index + 1}
+            </div>
+
+            <div className="absolute bottom-3 right-3 bg-black/80 px-3 py-2 text-xs font-black">
+              {clip.view_count.toLocaleString("fi-FI")} katselua
+            </div>
+          </a>
+
+          <div className="p-6">
+            <h3 className="text-xl font-black">
+              {clip.title}
+            </h3>
+
+            <p className="mt-3 text-sm font-bold text-purple-400">
+              {clip.broadcaster_name}
+            </p>
+
+            <a
+              href={clip.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 block bg-purple-600 px-5 py-4 text-center font-black transition hover:bg-purple-500"
+            >
+              KATSO TWITCHISSÄ
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* VIIMEISIMMÄT TWITCH-KLIPIT */}
 
@@ -537,7 +800,7 @@ href={`https://www.twitch.tv/${twitchUsername}`}
         </div>
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-700/15 blur-[220px]" />
 
-        <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="relative z-10 mx-auto max-w-[1600px]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-black uppercase tracking-[5px] text-purple-400">
@@ -571,7 +834,7 @@ href={`https://www.twitch.tv/${twitchUsername}/clips`}
             </div>
           ) : clips.length > 0 ? (
             <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {clips.map((clip) => (
+              {latestClips.map((clip) => (
                 <article
                   key={clip.id}
                   className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-2 hover:border-purple-500/60 hover:shadow-[0_25px_70px_rgba(168,85,247,0.18)]"

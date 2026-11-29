@@ -66,6 +66,11 @@ export async function GET(request: NextRequest) {
 
     const newsMode =
       request.nextUrl.searchParams.get("mode") === "news";
+      const profileMode =
+  request.nextUrl.searchParams.get("mode") === "profile";
+
+const profileUsername =
+  request.nextUrl.searchParams.get("user")?.trim().toLowerCase();
 
     const channels = [
       ...new Set(
@@ -78,7 +83,13 @@ export async function GET(request: NextRequest) {
     if (newsMode && !channels.includes("koposquadtv")) {
       channels.push("koposquadtv");
     }
+if (profileMode) {
+  if (!profileUsername || !channels.includes(profileUsername)) {
+    return NextResponse.json({ data: [] });
+  }
 
+  channels.splice(0, channels.length, profileUsername);
+}
     if (channels.length === 0) {
       return NextResponse.json({ data: [] });
     }
@@ -131,7 +142,7 @@ export async function GET(request: NextRequest) {
         do {
           const params = new URLSearchParams({
             broadcaster_id: user.id,
-            first: newsMode ? "100" : "3",
+            first: newsMode || profileMode ? "100" : "3",
           });
 
           if (newsMode) {
@@ -171,9 +182,9 @@ export async function GET(request: NextRequest) {
             }))
           );
 
-          cursor = newsMode
-            ? clipsData.pagination?.cursor
-            : undefined;
+cursor = newsMode || (profileMode && userClips.length < 500)
+  ? clipsData.pagination?.cursor
+  : undefined;
 
         } while (cursor);
 
@@ -213,7 +224,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       data: clips,
-      mode: newsMode ? "news" : "default",
+mode: profileMode ? "profile" : newsMode ? "news" : "default",
       updatedAt: now.toISOString(),
       partial: failedChannels.length > 0,
       failedChannels,

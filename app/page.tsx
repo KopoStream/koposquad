@@ -5,6 +5,7 @@ import { members } from "./data/members";
 import MobileHeader from "../components/mobile/MobileHeader";
 import MobileHero from "../components/mobile/MobileHero";
 import ConsentIframe from "../components/ConsentIframe";
+import "./member-cards.css";
 
 type Stream = {
   user_name: string;
@@ -1894,9 +1895,28 @@ return matchesSearch && matchesFilter;
                   <a
                     key={member.name}
                     href={`/member/${member.twitch}`}
-className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[24px] border border-purple-500/25 bg-[radial-gradient(circle_at_50%_5%,rgba(168,85,247,0.22),transparent_42%),linear-gradient(180deg,rgba(30,22,36,0.96)_0%,rgba(20,15,25,0.98)_55%,rgba(35,12,48,0.96)_100%)] px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_20px_55px_rgba(0,0,0,0.45),0_0_30px_rgba(168,85,247,0.06)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-purple-400/65 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_25px_70px_rgba(0,0,0,0.50),0_0_35px_rgba(168,85,247,0.20)]"
-                  >
+                    onMouseMove={(e) => {
+  const card = e.currentTarget;
+  const rect = card.getBoundingClientRect();
+
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
+
+  card.style.setProperty("--rx", `${(0.5 - y) * 12}deg`);
+  card.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+  card.style.setProperty("--mx", `${x * 100}%`);
+  card.style.setProperty("--my", `${y * 100}%`);
+}}
+onMouseLeave={(e) => {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
+}}
+className={`reactor-card group relative flex min-h-[320px] flex-col overflow-hidden rounded-[24px] px-5 py-8 backdrop-blur-xl ${isLive ? "is-live" : ""}`}                  >
 <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-fuchsia-500/5 opacity-70" />
+
+<div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[24px]">
+  <div className="absolute -left-[100%] top-0 h-full w-[45%] skew-x-[-20deg] bg-gradient-to-r from-transparent via-purple-300/50 to-transparent transition-all duration-700 ease-out motion-safe:group-hover:left-[150%]" />
+</div>
 
 <div className="pointer-events-none absolute left-1/2 top-0 h-[2px] w-[65%] -translate-x-1/2 bg-gradient-to-r from-transparent via-purple-400 to-fuchsia-400 opacity-60 shadow-[0_0_18px_rgba(168,85,247,0.45)] transition-all duration-500 group-hover:w-[85%] group-hover:opacity-100 group-hover:shadow-[0_0_26px_rgba(217,70,239,0.7)]" />
 
@@ -1919,10 +1939,10 @@ className="pointer-events-none absolute right-[-28px] top-[115px] w-[180px] rota
                       </div>
                     )}
 
-                    <div className="relative z-10 flex h-full flex-col items-center text-center">
-                      <div className="relative">
-                        <div className="rounded-full bg-gradient-to-br from-purple-400 via-fuchsia-500 to-purple-700 p-[2px] shadow-[0_0_28px_rgba(168,85,247,0.4)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_40px_rgba(168,85,247,0.7)]">
-                          <img
+<div className="relative z-10 flex h-full flex-col items-center text-center">
+  <div className="reactor-avatar relative">
+<div className="reactor-avatar-ring rounded-full p-[2px] transition-all duration-300 group-hover:scale-105">
+                            <img
                             src={getProfileImage(member.twitch)}
                             alt={member.name}
                             className="h-28 w-28 rounded-full bg-zinc-900 object-cover sm:h-32 sm:w-32"
@@ -2044,8 +2064,8 @@ className="group inline-flex items-center justify-center gap-3 rounded-xl border
                 <a
                   key={position.category}
                   href="#rekry"
-className="group relative flex min-h-[290px] flex-col overflow-hidden rounded-[24px] border border-dashed border-purple-400/35 bg-[radial-gradient(circle_at_50%_10%,rgba(168,85,247,0.12),transparent_42%),linear-gradient(180deg,rgba(24,18,30,0.92)_0%,rgba(17,13,22,0.96)_100%)] px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-purple-300/70 hover:shadow-[0_24px_70px_rgba(168,85,247,0.18)]"
-                >
+
+className="reactor-vacancy group relative flex min-h-[290px] flex-col overflow-hidden px-5 py-5">
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-fuchsia-500/5" />
 <div className="absolute right-4 top-4 z-20 rounded-full border border-fuchsia-300/60 bg-gradient-to-r from-purple-600/90 to-fuchsia-600/90 px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-white shadow-[0_0_18px_rgba(217,70,239,0.35)]">
   {language === "fi" ? "Avoin paikka" : "Open position"}
