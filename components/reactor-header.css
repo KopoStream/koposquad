@@ -1,0 +1,376 @@
+
+/* =========================================
+   KOPOSQUAD REACTOR 2.0 - HEADER
+========================================= */
+
+.reactor-header {
+  --reactor-purple: #a855f7;
+  --reactor-light: #e9c4ff;
+}
+
+/* YLÄPALKKI */
+
+.reactor-header nav {
+  background: linear-gradient(
+    110deg,
+    #100919,
+    #1b1028,
+    #09060e
+  );
+  border-bottom: 1px solid #9333ea;
+  box-shadow: 0 0 24px #9333ea35;
+}
+
+.reactor-header nav::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9333ea,
+    #ffffff,
+    #a855f7,
+    transparent
+  );
+  background-size: 250% 100%;
+  animation: ksHeaderEnergy 5s linear infinite;
+  box-shadow: 0 0 14px #a855f7;
+}
+
+@keyframes ksHeaderEnergy {
+  from { background-position: 250% 0; }
+  to { background-position: -250% 0; }
+}
+
+/* KOPOSQUAD LOGOTEKSTI */
+
+.reactor-header nav a[href="/"] {
+  background: linear-gradient(
+    110deg,
+    #ffffff 15%,
+    #a855f7 35%,
+    #ffffff 50%,
+    #ffffff 80%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: ksHeaderLogo 5s linear infinite;
+  filter: drop-shadow(0 0 10px #a855f750);
+}
+
+.reactor-header nav a[href="/"] span {
+  color: transparent;
+}
+
+@keyframes ksHeaderLogo {
+  from { background-position: 200% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* YLÄPALKKI JA VALIKKOPAINIKKEET */
+
+.reactor-header nav button,
+.reactor-header nav a[target="_blank"],
+.reactor-header aside button,
+.reactor-header aside a {
+  position: relative;
+  border-radius: 0;
+  border: 1px solid #a855f740;
+  background: linear-gradient(
+    135deg,
+    #281638,
+    #100b18 65%,
+    #170d22
+  );
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  transition: all 0.3s ease;
+}
+
+.reactor-header nav button::before,
+.reactor-header nav a[target="_blank"]::before,
+.reactor-header aside button::before,
+.reactor-header aside a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 2px;
+  background: #c084fc;
+  box-shadow: 0 0 12px #a855f7;
+  pointer-events: none;
+  animation: ksHeaderButtonLine 4s ease-in-out infinite;
+}
+
+@keyframes ksHeaderButtonLine {
+  0%, 100% { left: 0; }
+  50% { left: 65%; }
+}
+
+.reactor-header nav button:hover,
+.reactor-header nav a[target="_blank"]:hover,
+.reactor-header aside button:hover,
+.reactor-header aside a:hover {
+  background: linear-gradient(
+    135deg,
+    #54227c,
+    #1a1028
+  );
+  border-color: #c084fc;
+  color: white;
+}
+
+/* PÄÄVALIKKO JA ALAVALIKKO */
+
+.reactor-header aside {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 65px,
+      #a855f70a 66px,
+      transparent 67px
+    ),
+    radial-gradient(
+      ellipse at top right,
+      #9333ea22,
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #140b20,
+      #08050d 75%
+    );
+
+  border-right: 1px solid #a855f7;
+  box-shadow: 0 0 35px #9333ea35;
+}
+
+.reactor-header aside::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #9333ea,
+    #ffffff,
+    #a855f7,
+    transparent
+  );
+  background-size: 100% 250%;
+  animation: ksHeaderVertical 5s linear infinite;
+}
+
+@keyframes ksHeaderVertical {
+  from { background-position: 0 250%; }
+  to { background-position: 0 -250%; }
+}
+
+.reactor-header aside .space-y-1 > * + *,
+.reactor-header aside .space-y-2 > * + * {
+  margin-top: 10px;
+}
+
+.reactor-header aside h2 {
+  color: white;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 16px #a855f7;
+}
+
+/* SYSTEM ONLINE */
+
+.reactor-system {
+  position: relative;
+  overflow: hidden;
+  padding: 17px;
+  margin-bottom: 34px;
+  border: 1px solid #22c55e60;
+
+  background:
+    linear-gradient(
+      120deg,
+      #22c55e15,
+      transparent 60%
+    ),
+    #09120f;
+
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.reactor-system-top,
+.reactor-system-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #86efac;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.reactor-system h3 {
+  color: #4ade80;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  margin: 12px 0;
+  text-shadow: 0 0 18px #22c55e90;
+}
+
+.reactor-system-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px #22c55e;
+  animation: ksSystemPulse 2s ease-in-out infinite;
+}
+
+@keyframes ksSystemPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.reactor-system-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 25px;
+  margin-bottom: 14px;
+}
+
+.reactor-system-bars span {
+  flex: 1;
+  height: 100%;
+  background: #22c55e;
+  transform-origin: bottom;
+  animation: ksSystemWave 1.8s ease-in-out infinite;
+}
+
+@keyframes ksSystemWave {
+  0%, 100% {
+    transform: scaleY(0.25);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* HAKUIKKUNA */
+
+.reactor-search > div {
+  border-radius: 0;
+  border: 1px solid #a855f780;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 50px,
+      #a855f70b 51px,
+      transparent 52px
+    ),
+    linear-gradient(
+      145deg,
+      #251138,
+      #0a0710
+    );
+
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+
+  animation: ksSearchOpen 0.35s ease-out;
+}
+
+.reactor-search > div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a855f7,
+    white,
+    #a855f7,
+    transparent
+  );
+  background-size: 250% 100%;
+  animation: ksHeaderEnergy 4s linear infinite;
+}
+
+.reactor-search input,
+.reactor-search button,
+.reactor-search a {
+  border-radius: 0;
+}
+
+.reactor-search a:hover {
+  background: #9333ea25;
+  border-color: #c084fc;
+}
+
+.reactor-search h2 {
+  text-shadow: 0 0 18px #a855f780;
+}
+
+@keyframes ksSearchOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* LIIKKEEN VÄHENTÄMINEN */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-header *,
+  .reactor-header *::before,
+  .reactor-header *::after,
+  .reactor-search *,
+  .reactor-search *::before,
+  .reactor-search *::after {
+    animation: none !important;
+  }
+}

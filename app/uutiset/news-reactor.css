@@ -1,0 +1,351 @@
+/* KOPOSQUAD NEWS — REACTOR */
+
+.reactor-news {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 65px,
+      rgba(168, 85, 247, 0.045) 66px,
+      transparent 67px
+    ),
+    radial-gradient(
+      ellipse at 50% 15%,
+      #240a3c 0%,
+      transparent 45%
+    ),
+    #050308;
+}
+
+/* ANIMAATIOT */
+
+@keyframes newsReactorSweep {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+@keyframes newsReactorGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px #9333ea55);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px #a855f799);
+  }
+}
+
+@keyframes newsReactorEdge {
+  0%, 100% {
+    transform: translateX(-30%);
+  }
+  50% {
+    transform: translateX(160%);
+  }
+}
+
+@keyframes newsReactorNumber {
+  0%, 100% {
+    text-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    text-shadow: 0 0 22px currentColor;
+  }
+}
+
+/* PÄÄOTSIKKO */
+
+.reactor-news h1 {
+  animation: newsReactorGlow 4s ease-in-out infinite;
+}
+
+.reactor-news .ks-news-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #ffffff,
+    #a855f7,
+    #e879f9,
+    #7c3aed,
+    #ffffff
+  );
+  background-size: 300% 100%;
+  animation: ksNewsGradient 5s ease infinite;
+}
+
+/* TILASTOKORTIT */
+
+.reactor-news-stat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
+  border-color: #a855f755 !important;
+  background: linear-gradient(
+    135deg,
+    #35174e,
+    #160d22 50%,
+    #0b0810
+  ) !important;
+
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.reactor-news-stat p:first-child {
+  animation: newsReactorNumber 3s ease-in-out infinite;
+}
+
+.reactor-news-stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: #d8b4fe;
+  box-shadow: 0 0 15px #a855f7;
+  animation: newsReactorEdge 4s ease-in-out infinite;
+}
+
+/* UUTISKORTIT */
+
+.reactor-news .ks-news-card {
+  --news-accent: #a855f7;
+
+  border-radius: 0 !important;
+  border-color: color-mix(
+    in srgb,
+    var(--news-accent) 40%,
+    transparent
+  ) !important;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 38px,
+      #ffffff05 39px,
+      transparent 40px
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(
+        in srgb,
+        var(--news-accent) 20%,
+        #100a19
+      ),
+      #100a19 55%,
+      #08060d
+    ) !important;
+
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+}
+
+/* LIIKKUVAT REUNAVALOT */
+
+.reactor-news .ks-news-card::before,
+.reactor-news .ks-news-card::after {
+  content: "";
+  position: absolute;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--news-accent),
+    white,
+    transparent
+  );
+  box-shadow: 0 0 15px var(--news-accent);
+  pointer-events: none;
+  z-index: 30;
+  animation: newsReactorEdge 4s ease-in-out infinite;
+}
+
+.reactor-news .ks-news-card::before {
+  top: 0;
+  left: 0;
+}
+
+.reactor-news .ks-news-card::after {
+  bottom: 0;
+  left: 0;
+  animation-direction: reverse;
+}
+
+/* KORTTIEN VÄRITEEMAT */
+
+.reactor-news .ks-news-card[data-category="Live"],
+.reactor-news .ks-news-card[data-live="true"] {
+  --news-accent: #22c55e;
+}
+
+.reactor-news .ks-news-card[data-category="Sivustopäivitykset"] {
+  --news-accent: #fbbf24;
+}
+
+.reactor-news .ks-news-card[data-category="Klipit"] {
+  --news-accent: #a855f7;
+}
+
+.reactor-news .ks-news-card[data-category="Työkalut"] {
+  --news-accent: #60a5fa;
+}
+
+.reactor-news .ks-news-card[data-category="Palvelut"] {
+  --news-accent: #34d399;
+}
+
+/* KORTTIEN VALOPYYHKÄISY */
+
+.reactor-news .ks-news-card > div:last-child {
+  position: relative;
+  overflow: hidden;
+}
+
+.reactor-news .ks-news-card > div:last-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    #ffffff0c,
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: newsReactorSweep 8s linear infinite;
+}
+
+.reactor-news .ks-news-card:hover {
+  border-color: var(--news-accent) !important;
+  filter: brightness(1.15);
+}
+
+/* UUTISTEN OTSIKOT */
+
+.reactor-news .ks-news-card h2,
+.reactor-news .ks-news-card h3 {
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.reactor-news .ks-news-card:hover h2,
+.reactor-news .ks-news-card:hover h3 {
+  color: var(--news-accent);
+  text-shadow: 0 0 18px var(--news-accent);
+}
+
+/* PAINIKKEET */
+
+.reactor-news .ks-news-button {
+  border-radius: 0 !important;
+
+  clip-path: polygon(
+    9px 0,
+    100% 0,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    0 100%,
+    0 9px
+  );
+}
+
+.reactor-news .ks-news-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: newsReactorEdge 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* AUTOMAATTINEN UUTISKESKUS */
+
+.reactor-news-system {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
+  background: linear-gradient(
+    120deg,
+    #29103d,
+    #0c0712,
+    #210b36
+  ) !important;
+}
+
+.reactor-news-system::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: #c084fc;
+  box-shadow: 0 0 20px #a855f7;
+  animation: newsReactorEdge 4s ease-in-out infinite;
+}
+
+/* ESTEETTÖMYYS */
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-news *,
+  .reactor-news *::before,
+  .reactor-news *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* REACTOR CATEGORY READABILITY */
+
+.reactor-news button[aria-pressed] {
+  color: #eee5ff !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  white-space: nowrap;
+}
+
+.reactor-news button[aria-pressed] span {
+  opacity: 1 !important;
+  color: #eee5ff !important;
+}
+
+.reactor-news button[aria-pressed="false"]:hover {
+  color: #ffffff !important;
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.3),
+    rgba(88, 28, 135, 0.15)
+  ) !important;
+  filter: drop-shadow(0 0 8px #9333ea);
+}
+
+.reactor-news button[aria-pressed="true"] {
+  color: #ffffff !important;
+}
+
+.reactor-news-stat p:last-child {
+  color: #ddd0ed !important;
+  opacity: 1 !important;
+}

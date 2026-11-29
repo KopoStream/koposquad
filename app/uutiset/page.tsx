@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import { members } from "../data/members";
 import { toolGuides } from "../tools/guides";
+import "./news-reactor.css";
 
 type Stream = {
   id: string;
@@ -532,7 +533,7 @@ const datedNews = [
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#030205] text-white">
+    <main className="reactor-news relative min-h-screen overflow-hidden bg-[#030205] text-white">
       <Header activePage="uutiset" />
 
       <style jsx global>{`
@@ -681,7 +682,7 @@ const datedNews = [
 
       {/* HERO */}
 
-      <section className="relative z-10 border-b border-purple-500/15 px-6 pb-16 pt-40 md:pt-48">
+      <section className="relative z-10 border-b border-purple-500/15 px-6 pb-12 pt-24 md:pt-28">
         <div className="mx-auto max-w-7xl">
 
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -714,7 +715,7 @@ const datedNews = [
             </div>
           </div>
 
-          <div className="ks-news-enter mx-auto mt-16 max-w-5xl text-center">
+          <div className="ks-news-enter mx-auto mt-10 max-w-7xl text-center">
             <div className="inline-flex items-center gap-3 rounded-full border border-purple-400/30 bg-purple-500/10 px-5 py-2">
               <span className="h-2 w-2 animate-pulse rounded-full bg-purple-400" />
 
@@ -723,9 +724,9 @@ const datedNews = [
               </span>
             </div>
 
-            <h1 className="mt-7 text-5xl font-black uppercase leading-none tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+            <h1 className="mt-5 px-4 text-[clamp(1.8rem,6vw,5rem)] font-black uppercase leading-[1.15] tracking-[-0.025em]">
               AJAN
-              <span className="ks-news-gradient bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-600 bg-clip-text text-transparent">
+              <span className="ks-news-gradient inline-block pr-2 bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-600 bg-clip-text text-transparent">
                 KOHTAISTA
               </span>
             </h1>
@@ -739,7 +740,7 @@ const datedNews = [
 
           {/* TILASTOT */}
 
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
             {[
               {
                 value: members.length,
@@ -765,13 +766,13 @@ const datedNews = [
               <div
                 key={stat.label}
                 style={{ animationDelay: `${index * 100}ms` }}
-                className="ks-news-enter group rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-purple-500/50 hover:bg-purple-500/10"
+                className="reactor-news-stat ks-news-enter group rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-purple-500/50 hover:bg-purple-500/10"
               >
                 <p className={`text-4xl font-black ${stat.color}`}>
                   {stat.value}
                 </p>
 
-                <p className="mt-2 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
+                <p className="mt-2 text-xs font-black uppercase tracking-[0.2em] text-purple-200">
                   {stat.label}
                 </p>
               </div>
@@ -780,7 +781,7 @@ const datedNews = [
 
           {/* KATEGORIAT */}
 
-          <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             {categories.map((category) => {
               const active = activeCategory === category;
 
@@ -803,7 +804,7 @@ const datedNews = [
                   className={`ks-news-button group inline-flex items-center gap-3 rounded-xl border px-5 py-3 text-sm font-black transition-all duration-300 hover:-translate-y-1 active:scale-95 ${
                     active
                       ? "border-purple-400/60 bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white shadow-[0_0_30px_rgba(168,85,247,0.35)]"
-                      : "border-white/10 bg-white/[0.035] text-zinc-400 hover:border-purple-500/50 hover:bg-purple-500/10 hover:text-white"
+                      : "border-purple-500/25 bg-white/[0.035] text-purple-100 hover:border-purple-400/80 hover:bg-purple-500/20 hover:text-white hover:shadow-[0_0_25px_rgba(168,85,247,0.45)]"
                   }`}
                 >
                   <span>{category}</span>
@@ -831,7 +832,11 @@ const datedNews = [
               </p>
             </div>
 
-            <article className="ks-news-card ks-news-enter group grid overflow-hidden rounded-[32px] border border-purple-500/30 bg-gradient-to-br from-purple-950/40 via-zinc-950 to-black lg:grid-cols-2">
+            <article
+  data-category={featured.category}
+  data-live={featured.live}
+  className="ks-news-card ks-news-enter group grid overflow-hidden rounded-[32px] border border-purple-500/30 bg-gradient-to-br from-purple-950/40 via-zinc-950 to-black lg:grid-cols-2"
+>
 
               {renderImage(featured, true)}
 
@@ -943,11 +948,13 @@ const datedNews = [
                 const theme = getTheme(item.category);
 
                 return (
-                  <article
-                    key={item.id}
-                    style={{
-                      animationDelay: `${Math.min(index, 9) * 65}ms`,
-                    }}
+<article
+  key={item.id}
+  data-category={item.category}
+  data-live={item.live}
+  style={{
+    animationDelay: `${Math.min(index, 9) * 65}ms`,
+  }}
                     className="ks-news-card ks-news-enter group flex flex-col overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-br from-[#141019] via-[#09070d] to-[#11071b] hover:border-purple-400/50"
                   >
                     <div
@@ -1040,7 +1047,7 @@ const datedNews = [
 
           {/* UUTISKESKUKSEN TILA */}
 
-          <div className="mt-20 overflow-hidden rounded-[28px] border border-purple-500/20 bg-gradient-to-r from-purple-950/30 via-black to-fuchsia-950/20 p-8 text-center">
+          <div className="reactor-news-system mt-20 overflow-hidden rounded-[28px] border border-purple-500/20 bg-gradient-to-r from-purple-950/30 via-black to-fuchsia-950/20 p-8 text-center">
 
             <div className="flex items-center justify-center gap-3">
               <span className="h-2 w-2 animate-pulse rounded-full bg-purple-400" />

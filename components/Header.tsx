@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import MobileHeader from "./mobile/MobileHeader";
+import "./reactor-header.css";
 
 type HeaderProps = {
   activePage?: string;
@@ -135,7 +136,7 @@ return (
     <>
       <MobileHeader />
 
-      <div className="hidden md:block">
+      <div className="reactor-header hidden md:block">
       {/* YLÄPALKKI */}
       <nav className="fixed left-0 right-0 top-0 z-[70] border-b border-purple-500/20 bg-black/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -253,8 +254,31 @@ return (
             </button>
           </div>
 
-          {/* PÄÄLINKIT */}
-          <div className="flex-1 overflow-y-auto px-7 py-8">
+{/* PÄÄLINKIT */}
+<div className="flex-1 overflow-y-auto px-7 py-8">
+
+  <div className="reactor-system">
+    <div className="reactor-system-top">
+      <span>KS / REACTOR 2.0</span>
+      <span className="reactor-system-dot" />
+    </div>
+
+    <h3>SYSTEM ONLINE</h3>
+
+    <div className="reactor-system-bars">
+      {Array.from({ length: 24 }, (_, i) => (
+        <span
+          key={i}
+          style={{ animationDelay: `${i * 0.09}s` }}
+        />
+      ))}
+    </div>
+
+    <div className="reactor-system-bottom">
+      <span>NETWORK</span>
+      <span>ACTIVE</span>
+    </div>
+  </div>
             <div className="mb-7">
               <p className="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-gray-600">
                 Pääsivut
@@ -569,7 +593,7 @@ className={`hidden md:block fixed left-0 top-0 z-[95] h-screen w-[88vw] max-w-[4
 
       </div>
       {searchOpen && (
-  <div className="fixed inset-0 z-[120] flex items-start justify-center bg-black/70 px-5 pt-28 backdrop-blur-md">
+  <div className="reactor-search fixed inset-0 z-[120] flex items-start justify-center bg-black/70 px-5 pt-28 backdrop-blur-md">
     <div className="relative w-full max-w-2xl overflow-hidden rounded-[26px] border border-purple-500/30 bg-[linear-gradient(145deg,rgba(10,5,15,0.98),rgba(20,8,30,0.98))] p-6 shadow-[0_0_70px_rgba(126,34,206,0.24)]">
       <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-purple-600/15 blur-[80px]" />
 
